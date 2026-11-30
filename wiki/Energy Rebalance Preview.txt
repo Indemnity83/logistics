@@ -1,0 +1,139 @@
+{{Hatnote|This is a '''preview''' of the energy rebalance coming in Logistics '''0.9.0''', posted for feedback before release. It will be removed once 0.9.0 ships; the individual machine and engine pages will carry the final numbers.}}
+
+Logistics 0.9.0 rescales how much [[RF Energy|RF]] engines make, how much machines spend, and how much the power network can carry. It also fixes several fuel chains that either lost energy or made it from nothing. This page shows every number that changes and the reasoning behind it, so you can judge the balance on its own merits. Feedback is welcome in the Discord.
+
+== What was wrong ==
+A pass over every recipe, engine and machine turned up these problems at the old numbers:
+
+* '''Biofuel lost energy.''' Making a bucket took about 170,000 RF of machine work (Sawmill, Crucible and Refinery) and gave back 80,000 RF in a [[Fuel Engine]].
+* '''Lava was close to free energy.''' The [[Crucible]] melted Netherrack into a lava bucket for 60,000 RF, and a [[Magmatic Engine]] made 200,000–300,000 RF from it. Magma blocks were cheaper still.
+* '''The Steam Engine was the worse engine.''' The [[Stirling Engine]] got more RF per coal (16,000 against 12,800) and cost almost nothing to build. The [[Steam Engine]] was faster, but used its fuel worse.
+* '''A Basic Cable could not carry a Steam Engine.''' The engine made 40 RF/t and the cable carried 30.
+* '''The Conductive Battery never paid for itself.''' The Caterium in it cost about 760,000 RF of machine work to make, and it stored 400,000.
+* '''The Kiln burned more coal than a vanilla furnace.''' It smelted about 6 items per coal of engine power against the furnace's 8.
+
+== How the numbers were chosen ==
+The new numbers follow a few rules, so each tier has a clear job:
+
+* '''One coal does a fair day's work.''' A coal in the first engine runs about 10 ore operations in a [[Macerator]], and powers about 15 smelts in a [[Kiln]] — nearly twice a furnace, which is the point of building one.
+* '''Every upgrade is better on every axis.''' The Steam Engine now beats the Stirling Engine on both speed and fuel.
+* '''No fuel chain loses energy, and none makes it from nothing.''' Processing a fuel should pay off, but melting a common block should never out-produce the engine it feeds.
+* '''Network tiers do real work.''' A Basic Cable carries two Steam Engines; each cable tier doubles the last.
+* '''A battery stores more than it costs to make.'''
+
+== Engines ==
+{| class="wikitable"
+! Engine !! Output (RF/t) !! RF per fuel !! Before
+|-
+| [[Stirling Engine]] || 40 || 24,000 per coal || 10 RF/t, 16,000 per coal
+|-
+| [[Steam Engine]] || 80 || 32,000 per coal || 40 RF/t, 12,800 per coal
+|-
+| [[Magmatic Engine]] || 40, up to 60 when heat-soaked || 100,000–150,000 per lava bucket || 10–15 RF/t, 200,000–300,000 per bucket
+|-
+| [[Fuel Engine]] || 20–80 || Fuel 300,000 · Biofuel 160,000 · Crude oil 80,000 per bucket || 10–40 RF/t, half those amounts
+|-
+| [[Reaction Engine]] || — || Twice the old RF per reaction || —
+|-
+| [[Redstone Engine]] || Unchanged || — || —
+|}
+
+The Stirling Engine now burns fuel faster to keep up with its higher output, so one coal lasts 30 seconds instead of 80.
+
+== Machines ==
+Every machine recipe costs 1.2 times its old energy, so machines keep their place relative to each other. The [[Macerator]] doubles its draw to 20 RF/t, which makes it ''faster'' than before despite the higher cost.
+
+{| class="wikitable"
+! Machine !! RF/t !! A typical operation !! Before
+|-
+| [[Macerator]] || 20 || 2,400 RF, 6 seconds || 10 RF/t, 2,000 RF, 10 seconds
+|-
+| [[Kiln]] || 20 || 1,600 RF, 4 seconds per smelt || 2,000 RF, 5 seconds
+|-
+| [[Alloy Smelter]] || 20 || 4,800 RF, 12 seconds || 4,000 RF, 10 seconds
+|-
+| [[Sawmill]] || 20 || 2,400–3,600 RF || 2,000–3,000 RF
+|-
+| [[Crucible]] || 40 || 1.2 times the old cost (except the fixes below) || —
+|-
+| [[Sequential Fabricator]] || 80 || 12,000 RF (Redstone Chipset) to 144,000 RF (Netherite Chipset) || 10,000–120,000 RF
+|-
+| [[Transposer]] || 20 || 1,000 RF per bucket || 800 RF
+|-
+| [[Refinery]] || 20 || 6,000 RF per crude oil batch, 2,400 RF per biomass batch || 5,000 RF each
+|}
+
+=== What a coal buys ===
+{| class="wikitable"
+! Per coal !! Stirling Engine !! Steam Engine !! Before (Steam Engine)
+|-
+| Macerator operations || 10 || 13 || 6
+|-
+| Kiln smelts || 15 || 20 || 6 (a vanilla furnace does 8)
+|-
+| Alloy Smelter operations || 5 || 7 || 3
+|}
+
+One Stirling Engine runs two 20 RF/t machines; one Steam Engine runs four.
+
+== Cables and batteries ==
+{| class="wikitable"
+! Part !! Now !! Before
+|-
+| [[Cables|Basic Cable]] || 160 RF/t || 30 RF/t
+|-
+| [[Cables|Conductive Cable]] || 320 RF/t || 60 RF/t
+|-
+| [[Cables|Resonant Cable]] || 640 RF/t || 120 RF/t
+|-
+| [[Cables|Deep Cable]] || 1,280 RF/t || 240 RF/t
+|-
+| [[Batteries|Basic Battery]] || 500,000 RF, 2,000 RF/t I/O || 100,000 RF, 1,000 RF/t
+|-
+| [[Batteries|Conductive Battery]] || 2,000,000 RF, 4,000 RF/t || 400,000 RF, 2,000 RF/t
+|-
+| [[Batteries|Resonant Battery]] || 8,000,000 RF, 8,000 RF/t || 1,600,000 RF, 4,000 RF/t
+|-
+| [[Batteries|Deep Battery]] || 32,000,000 RF, 16,000 RF/t || 6,400,000 RF, 8,000 RF/t
+|}
+
+A Basic Battery runs one 20 RF/t machine for about 20 minutes. The Conductive Battery's Caterium still costs about 910,000 RF to make, but it now stores 2,000,000.
+
+== Fuel chains ==
+RF spent in machines to make each fuel, against the RF its engine gives back:
+
+{| class="wikitable"
+! Chain !! RF in !! RF out !! Before
+|-
+| Biofuel (Sawmill → Crucible → Refinery), per bucket || about 92,000 || 160,000 || 170,000 in, 80,000 out
+|-
+| Fuel from oil sand (Crucible → Refinery), per oil sand || about 35,000 || 225,000 || 29,000 in, 112,500 out
+|-
+| Crude oil burned as-is, per oil sand || 4,800 || 80,000 || 4,000 in, 40,000 out
+|-
+| Lava from Netherrack || 200,000 || 100,000–150,000 || 60,000 in, 200,000–300,000 out
+|-
+| Lava from a magma block || 150,000 || 100,000–150,000 || 40,000 in, 200,000–300,000 out
+|-
+| Reaction: Liquid Ender + Echo Shard || about 96,000 || 200,000 || 80,000 in, 100,000 out
+|}
+
+To make biofuel pay off, melting Pulped Biomass in the Crucible costs 1,000 RF (was 4,000) and refining it costs 2,400 RF (was 5,000), on top of biofuel's higher RF per bucket. Lava from Netherrack and magma blocks now costs at least what a Magmatic Engine gets back, so melting is a way to ''move'' lava, not to create power.
+
+== What does not change ==
+* Recipes and build costs: every machine, engine, cable and battery is made from the same materials.
+* Logistics pipe and module energy costs, and farm action costs. These will get their own pass.
+* The Redstone Engine.
+
+== Existing worlds ==
+Your config files keep any value you changed. Values still at the old default move to the new default the first time you start 0.9.0, once. Saved batteries keep their charge: every capacity went up.
+
+== How it compares ==
+The scale was set against other tech mods, so RF from one mod's generator is worth about the same in another's machine when they share a modpack. It lines up most closely with [https://modrinth.com/mod/enderio Ender IO]: a coal is worth 24,000 RF in its first generator as in ours, and an ore operation costs about the same. Ender IO's network carries far more, though; Logistics keeps cable tiers that matter.
+
+== Questions for feedback ==
+* Does the Stirling → Steam step feel worth building now?
+* Is lava (about four coal's worth per bucket) too weak next to coal?
+* Is crude oil burned as-is too strong? It returns about 17 times its melting cost.
+* Do the cable tiers still feel meaningful at 160 / 320 / 640 / 1,280 RF/t?
+
