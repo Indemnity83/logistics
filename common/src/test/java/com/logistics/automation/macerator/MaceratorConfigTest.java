@@ -25,6 +25,6 @@ class MaceratorConfigTest {
     void powerConfigMatchesWiki() {
         assertThat(LogisticsConfigHost.get(LogisticsAutomation.CONFIG.MACERATOR_ENERGY_CAPACITY)).isEqualTo(10_000L);
         assertThat(LogisticsConfigHost.get(LogisticsAutomation.CONFIG.MACERATOR_MAX_ENERGY_INPUT)).isEqualTo(128L);
-        assertThat(LogisticsConfigHost.get(LogisticsAutomation.CONFIG.MACERATOR_ENERGY_PER_TICK)).isEqualTo(10L);
+        assertThat(LogisticsConfigHost.get(LogisticsAutomation.CONFIG.MACERATOR_ENERGY_PER_TICK)).isEqualTo(20L);
     }
 }

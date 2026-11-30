@@ -4,5 +4,5 @@
   "count": 1,
   "result": { "id": "minecraft:jungle_planks", "count": 4 },
   "byproduct": { "id": "logistics:core/sawdust", "chance": 1.25 },
-  "energy": 2000
+  "energy": 2400
 }

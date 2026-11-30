@@ -48,9 +48,9 @@ class InfusedAlloyRecipeSpotCheckTest {
 
     @ParameterizedTest(name = "{0}")
     @CsvSource({
-        "caterium,#c:dusts/gold,logistics:core/liquid_redstone,1000,2000",
-        "lumenite,#c:dusts/amethyst,logistics:core/liquid_glowstone,1000,3000",
-        "echonite,#c:dusts/echo,logistics:core/liquid_ender,1000,4000"
+        "caterium,#c:dusts/gold,logistics:core/liquid_redstone,1000,2400",
+        "lumenite,#c:dusts/amethyst,logistics:core/liquid_glowstone,1000,3600",
+        "echonite,#c:dusts/echo,logistics:core/liquid_ender,1000,4800"
     })
     @DisplayName("every alloy is one dust quenched in one bucket of its own fluid")
     void alloyMatchesItsInfusion(String alloy, String dust, String fluid, int milliBuckets, int energy)

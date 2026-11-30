@@ -22,13 +22,13 @@ public class TransposerGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void fillFromLava(GameTestHelper context) {
         TransposerGameTestBody.fillFromLava(context);
     }
 
     /** Empty bucket + tank of a custom mod fluid + full energy → that fluid's bucket out, tank drained. */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void fillFromCustomFluid(GameTestHelper context) {
         TransposerGameTestBody.fillFromCustomFluid(context);
     }
@@ -39,19 +39,19 @@ public class TransposerGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void emptyCustomFluidBucket(GameTestHelper context) {
         TransposerGameTestBody.emptyCustomFluidBucket(context);
     }
 
     /** Empty bucket + tank of seed oil + full energy → seed oil bucket out, tank drained by 1000 mB. */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void fillSeedOilBucket(GameTestHelper context) {
         TransposerGameTestBody.fillSeedOilBucket(context);
     }
 
     /** Seed oil bucket + room in the tank + full energy → empty bucket out, tank gains 1000 mB of seed oil. */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void emptySeedOilBucket(GameTestHelper context) {
         TransposerGameTestBody.emptySeedOilBucket(context);
     }
@@ -63,19 +63,19 @@ public class TransposerGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void insufficientTankAmountRejected(GameTestHelper context) {
         TransposerGameTestBody.insufficientTankAmountRejected(context);
     }
 
     /** Lava bucket + room in the tank + full energy → empty bucket out, tank gains 1000 mB of lava. */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void emptyLavaBucket(GameTestHelper context) {
         TransposerGameTestBody.emptyLavaBucket(context);
     }
 
     /** Filled bucket of one fluid against a tank holding another + full energy → rejected: untouched. */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void fluidMismatchRejected(GameTestHelper context) {
         TransposerGameTestBody.fluidMismatchRejected(context);
     }
@@ -87,7 +87,7 @@ public class TransposerGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void blockedOutputIsNoOp(GameTestHelper context) {
         TransposerGameTestBody.blockedOutputIsNoOp(context);
     }
@@ -98,7 +98,7 @@ public class TransposerGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void noEnergyIsNoOp(GameTestHelper context) {
         TransposerGameTestBody.noEnergyIsNoOp(context);
     }
@@ -114,7 +114,7 @@ public class TransposerGameTest {
         TransposerGameTestBody.fillsBucketViaRealEngineAndHoppers(context);
     }
 
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void hopperCannotJamInputWithUnusableItem(GameTestHelper context) {
         TransposerGameTestBody.hopperCannotJamInputWithUnusableItem(context);
     }

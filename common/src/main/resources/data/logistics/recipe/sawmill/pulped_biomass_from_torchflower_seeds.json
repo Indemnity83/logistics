@@ -3,5 +3,5 @@
   "ingredient": "minecraft:torchflower_seeds",
   "count": 8,
   "result": { "id": "logistics:core/pulped_biomass", "count": 1 },
-  "energy": 2000
+  "energy": 2400
 }

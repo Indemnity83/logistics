@@ -38,8 +38,12 @@ import net.minecraft.world.level.storage.TagValueInput;
  */
 public class CableGameTestBody {
 
-    /** Resonant Cable throughput: the per-tick budget the consumer-before-battery test needs. */
-    private static final long CABLE_BUDGET_FOR_TIER_TEST = 120L;
+    /**
+     * Basic Cable throughput: the per-tick budget the consumer-before-battery test needs. It must stay
+     * under twice {@link #CONSUMER_DRAIN_RATE}, or a consumer served once directly and once through the
+     * battery still gets its fill and the test cannot see the double billing.
+     */
+    private static final long CABLE_BUDGET_FOR_TIER_TEST = 160L;
 
     /**
      * A consumer demand large enough that a battery outbidding it actually starves it.
@@ -52,7 +56,10 @@ public class CableGameTestBody {
     private static final long CONSUMER_DRAIN_RATE = 100L;
 
     /** Conductive Cable throughput, the rate the Conductive-tier tests pin. */
-    private static final long CONDUCTIVE_CABLE_RATE = 60L;
+    private static final long CONDUCTIVE_CABLE_RATE = 320L;
+
+    /** Basic Cable throughput, the cap on a run that includes one. */
+    private static final long BASIC_CABLE_RATE = 160L;
 
     public static void testCreativeEnginePowersCableNetwork(GameTestHelper context) {
         BlockPos enginePos = new BlockPos(0, 1, 1);
@@ -389,13 +396,13 @@ public class CableGameTestBody {
         }
         sink.setUnlimitedDrainRate();
 
-        long inserted = deepCable.energyStorage(Direction.WEST).insert(60L, false);
-        if (inserted != 30L) {
-            context.fail("Deep-to-basic route should be capped at 30 RF/t, got: " + inserted);
+        long inserted = deepCable.energyStorage(Direction.WEST).insert(BASIC_CABLE_RATE * 2, false);
+        if (inserted != BASIC_CABLE_RATE) {
+            context.fail("Deep-to-basic route should be capped at " + BASIC_CABLE_RATE + " RF/t, got: " + inserted);
             return;
         }
 
-        long extra = deepCable.energyStorage(Direction.WEST).insert(60L, false);
+        long extra = deepCable.energyStorage(Direction.WEST).insert(BASIC_CABLE_RATE * 2, false);
         if (extra != 0L) {
             context.fail("Basic bottleneck should be spent for the tick, got extra: " + extra);
             return;
@@ -749,10 +756,11 @@ public class CableGameTestBody {
      * few RF it can use this tick. Split pro rata across one flat list the consumer gets a rounding
      * error and the battery soaks up the network.
      *
-     * <p>A Resonant Cable and a wound-up engine on purpose. At a Basic cable's 30 RF/t every
+     * <p>A Basic Cable and a wound-up engine on purpose. At a 30 RF/t budget every
      * {@code floor(ideal)} lands on zero and {@code distributeRemainder} hands the budget out one RF
      * at a time, evenly -- which masks the imbalance entirely. The weights only decide the split once
-     * there is enough per tick for the flooring to mean something.
+     * there is enough per tick for the flooring to mean something, and the budget must stay small
+     * enough that double billing the consumer runs it dry.
      *
      * <p>The engine goes down last and explicitly {@code POWERED}, facing the cable: {@code setBlock}
      * fires neighbour updates, and an engine recomputes {@code POWERED} from real redstone whenever
@@ -764,7 +772,7 @@ public class CableGameTestBody {
         BlockPos batteryPos = new BlockPos(1, 2, 1);
         BlockPos enginePos = new BlockPos(0, 1, 1);
 
-        context.setBlock(cablePos, LogisticsPower.BLOCK.RESONANT_CABLE);
+        context.setBlock(cablePos, LogisticsPower.BLOCK.BASIC_CABLE);
         context.setBlock(sinkPos, LogisticsPower.BLOCK.CREATIVE_SINK);
         context.setBlock(batteryPos, LogisticsPower.BLOCK.BASIC_BATTERY);
         context.setBlock(enginePos, LogisticsPower.BLOCK.CREATIVE_ENGINE
@@ -816,15 +824,15 @@ public class CableGameTestBody {
     }
 
     /**
-     * Wiki claim (Usage): "Each grade moves more RF per tick — Basic 30, Conductive 60, Resonant
-     * 120, Deep 240" and "A cable never moves more than its grade allows."
+     * Wiki claim (Usage): "Each grade moves more RF per tick — Basic 160, Conductive 320, Resonant
+     * 640, Deep 1,280" and "A cable never moves more than its grade allows."
      *
      * <p>A Creative Engine wound up past the cable's grade feeds one Conductive Cable into an
      * unlimited sink, so the cable is the only thing that can limit the flow.
      *
      * @see <a href="https://logistics.fandom.com/wiki/Cables#Usage">wiki/Cables.txt § Usage</a>
      */
-    public static void testConductiveCableCarriesSixtyRfPerTick(GameTestHelper context) {
+    public static void testConductiveCableCarriesItsGradeRate(GameTestHelper context) {
         BlockPos signalPos = new BlockPos(0, 1, 0);
         BlockPos enginePos = new BlockPos(0, 1, 1);
         BlockPos cablePos = new BlockPos(1, 1, 1);
@@ -845,7 +853,7 @@ public class CableGameTestBody {
      * Wiki claim (Usage): "the slowest cable on a run caps its throughput, so match the cable to the
      * demand."
      *
-     * <p>The engine feeds a Deep Cable (240 RF/t) with a Conductive Cable between it and the sink, so
+     * <p>The engine feeds a Deep Cable (1,280 RF/t) with a Conductive Cable between it and the sink, so
      * the Conductive grade is the slowest on the run and sets the rate.
      *
      * @see <a href="https://logistics.fandom.com/wiki/Cables#Usage">wiki/Cables.txt § Usage</a>

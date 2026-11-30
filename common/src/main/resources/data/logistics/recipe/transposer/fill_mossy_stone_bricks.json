@@ -3,5 +3,5 @@
   "input": "minecraft:stone_bricks",
   "result": { "id": "minecraft:mossy_stone_bricks", "count": 1 },
   "fluid": { "fluid": "minecraft:water", "amount": -250 },
-  "energy": 4000
+  "energy": 4800
 }

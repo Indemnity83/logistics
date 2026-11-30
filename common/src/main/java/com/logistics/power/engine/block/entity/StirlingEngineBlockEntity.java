@@ -186,7 +186,10 @@ public class StirlingEngineBlockEntity extends EngineEntity
         };
     }
 
-    /** Consumes one solid fuel item from the fuel slot and reports its burn duration. */
+    /**
+     * Consumes one solid fuel item from the fuel slot and reports its burn duration, scaled so a full burn at
+     * maximum output yields {@code rf_per_burn_tick} for each furnace burn tick of the fuel.
+     */
     private FuelSource fuelSource() {
         return ctx -> {
             Level level = ctx.level();
@@ -203,8 +206,19 @@ public class StirlingEngineBlockEntity extends EngineEntity
             } else {
                 stack.shrink(1);
             }
-            return burnTicks;
+            return scaledBurnTicks(
+                    burnTicks,
+                    LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_RF_PER_BURN_TICK),
+                    LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT));
         };
+    }
+
+    static int scaledBurnTicks(int furnaceBurnTicks, double rfPerBurnTick, double maxOutput) {
+        if (maxOutput <= 0) {
+            return furnaceBurnTicks;
+        }
+        long scaled = Math.max(1, Math.round(furnaceBurnTicks * rfPerBurnTick / maxOutput));
+        return (int) Math.min(scaled, Integer.MAX_VALUE);
     }
 
     private boolean isCompression() {

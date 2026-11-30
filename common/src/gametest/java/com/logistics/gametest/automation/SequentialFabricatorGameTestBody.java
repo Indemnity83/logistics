@@ -70,11 +70,11 @@ public class SequentialFabricatorGameTestBody {
         chargeFully(fabricator);
         long filledEnergy = fabricator.energyStorage(null).getAmount();
 
-        // redstone_chipset.json costs 10,000 RF at 80 RF/t -> 125 ticks; 135 leaves setup slack.
-        context.runAfterDelay(135, () -> {
+        // redstone_chipset.json costs 12,000 RF at 80 RF/t -> 150 ticks; 160 leaves setup slack.
+        context.runAfterDelay(160, () -> {
             long spent = filledEnergy - fabricator.energyStorage(null).getAmount();
-            if (spent != 10_000) {
-                context.fail("Building a redstone chipset should cost exactly 10,000 RF, spent: " + spent);
+            if (spent != 12_000) {
+                context.fail("Building a redstone chipset should cost exactly 12,000 RF, spent: " + spent);
                 return;
             }
             context.succeedWhen(() -> context.assertContainerContains(chestPos, LogisticsCore.ITEM.REDSTONE_CHIPSET));
@@ -104,8 +104,8 @@ public class SequentialFabricatorGameTestBody {
         fabricator.setItem(1, new ItemStack(Items.COPPER_INGOT));
         chargeFully(fabricator);
 
-        // redstone_chipset (10,000 RF) completes first at ~125 ticks.
-        context.runAfterDelay(135, () -> {
+        // redstone_chipset (12,000 RF) completes first at ~150 ticks.
+        context.runAfterDelay(160, () -> {
             BaseContainerBlockEntity chest = context.getBlockEntity(chestPos, BaseContainerBlockEntity.class);
             int redstoneChipsets = chest.countItem(LogisticsCore.ITEM.REDSTONE_CHIPSET);
             if (redstoneChipsets != 1) {
@@ -113,10 +113,10 @@ public class SequentialFabricatorGameTestBody {
             }
         });
 
-        // 10,000 RF (redstone) + 15,000 RF (copper) at 80 RF/t -> 313 ticks total; 340 leaves slack.
+        // 12,000 RF (redstone) + 18,000 RF (copper) at 80 RF/t -> 375 ticks total; 400 leaves slack.
         // A genuine round-robin switches to copper_chipset here rather than repeating
         // redstone_chipset a second time (which would leave exactly 2 redstone / 0 copper).
-        context.runAfterDelay(340, () -> {
+        context.runAfterDelay(400, () -> {
             BaseContainerBlockEntity chest = context.getBlockEntity(chestPos, BaseContainerBlockEntity.class);
             int redstoneChipsets = chest.countItem(LogisticsCore.ITEM.REDSTONE_CHIPSET);
             int copperChipsets = chest.countItem(LogisticsCore.ITEM.COPPER_CHIPSET);

@@ -62,12 +62,12 @@ class TransposerRecipeSpotCheckTest {
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
     @Test
-    @DisplayName("filling a water bucket costs 800 RF and drains 1,000 mB")
+    @DisplayName("filling a water bucket costs 1,000 RF and drains 1,000 mB")
     void fillWaterBucketMatchesWiki() throws IOException {
         JsonObject recipe = loadRecipe("data/logistics/recipe/transposer/fill_water_bucket.json");
 
         assertThat(recipe.get("input").getAsString()).isEqualTo("minecraft:bucket");
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(800);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(1_000);
 
         JsonObject result = recipe.getAsJsonObject("result");
         assertThat(result.get("id").getAsString()).isEqualTo("minecraft:water_bucket");
@@ -84,12 +84,12 @@ class TransposerRecipeSpotCheckTest {
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Usage">wiki/Transposer.txt § Usage</a>
      */
     @Test
-    @DisplayName("emptying a water bucket costs 800 RF and fills the tank by 1,000 mB")
+    @DisplayName("emptying a water bucket costs 1,000 RF and fills the tank by 1,000 mB")
     void emptyWaterBucketMatchesWiki() throws IOException {
         JsonObject recipe = loadRecipe("data/logistics/recipe/transposer/empty_water_bucket.json");
 
         assertThat(recipe.get("input").getAsString()).isEqualTo("minecraft:water_bucket");
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(800);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(1_000);
 
         JsonObject result = recipe.getAsJsonObject("result");
         assertThat(result.get("id").getAsString()).isEqualTo("minecraft:bucket");

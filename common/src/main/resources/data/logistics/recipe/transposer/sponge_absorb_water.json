@@ -3,5 +3,5 @@
   "input": "minecraft:sponge",
   "result": { "id": "minecraft:wet_sponge", "count": 1 },
   "fluid": { "fluid": "minecraft:water", "amount": -1000 },
-  "energy": 1600
+  "energy": 1900
 }

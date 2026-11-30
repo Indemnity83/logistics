@@ -4,5 +4,5 @@
   "count": 8,
   "result": { "id": "logistics:core/pulped_biomass", "count": 1 },
   "byproduct": { "id": "logistics:core/sawdust", "chance": 0.5 },
-  "energy": 2000
+  "energy": 2400
 }
