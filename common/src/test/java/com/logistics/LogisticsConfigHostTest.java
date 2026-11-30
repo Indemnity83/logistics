@@ -36,16 +36,16 @@ class LogisticsConfigHostTest {
         Config stirling = stirling();
 
         assertThat(LogisticsConfigHost.get(LogisticsCore.CONFIG.REDSTONE_OUTPUT)).isEqualTo(10L);
-        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT)).isEqualTo(3.0);
-        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT)).isEqualTo(10.0);
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT)).isEqualTo(12.0);
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT)).isEqualTo(40.0);
 
         // Single-field: redstone output must be >= 0 (a rejected trySet leaves the value unchanged).
         assertThat(redstone.trySet(LogisticsCore.CONFIG.REDSTONE_OUTPUT, -1L)).isFalse();
         assertThat(LogisticsConfigHost.get(LogisticsCore.CONFIG.REDSTONE_OUTPUT)).isEqualTo(10L);
 
-        // Cross-field: min must not exceed max (default max 10).
-        assertThat(stirling.trySet(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, 12.0)).isFalse();
-        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT)).isEqualTo(3.0);
+        // Cross-field: min must not exceed max (default max 40).
+        assertThat(stirling.trySet(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, 41.0)).isFalse();
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT)).isEqualTo(12.0);
     }
 
     @Test
@@ -86,8 +86,8 @@ class LogisticsConfigHostTest {
         assertThat(min).isLessThanOrEqualTo(max);
 
         // Restore defaults so the shared registry config doesn't leak into other tests.
-        stirling.set(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, 3.0);
-        stirling.set(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT, 10.0);
+        stirling.set(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT, 40.0);
+        stirling.set(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, 12.0);
     }
 
     @Test

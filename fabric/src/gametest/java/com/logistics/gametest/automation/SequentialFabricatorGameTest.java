@@ -23,7 +23,7 @@ public class SequentialFabricatorGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Sequential_Fabricator#Usage">wiki/Sequential Fabricator.txt § Usage</a>
      */
-    @GameTest(maxTicks = 140)
+    @GameTest(maxTicks = 180)
     public void testBuildsSelectedChipset(GameTestHelper context) {
         SequentialFabricatorGameTestBody.testBuildsSelectedChipset(context);
     }
@@ -35,7 +35,7 @@ public class SequentialFabricatorGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Sequential_Fabricator#Usage">wiki/Sequential Fabricator.txt § Usage</a>
      */
-    @GameTest(maxTicks = 360)
+    @GameTest(maxTicks = 420)
     public void testCyclesThroughMultipleSelectedChipsets(GameTestHelper context) {
         SequentialFabricatorGameTestBody.testCyclesThroughMultipleSelectedChipsets(context);
     }

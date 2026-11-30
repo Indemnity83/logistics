@@ -95,9 +95,9 @@ public final class CableGameTestRegistration {
             60,
             CableGameTestBody::testDeviceRemovedMidTickReceivesNothing),
         new GameTestCase(
-            "power/conductive_cable_carries_sixty_rf_per_tick",
+            "power/conductive_cable_carries_its_grade_rate",
             80,
-            CableGameTestBody::testConductiveCableCarriesSixtyRfPerTick),
+            CableGameTestBody::testConductiveCableCarriesItsGradeRate),
         new GameTestCase(
             "power/conductive_cable_caps_a_deep_cable_run",
             80,
