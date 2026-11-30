@@ -1,26 +1,43 @@
 name: Warm Gradle Cache
 
-# GitHub deletes a cache nobody has read for 7 days, and only pushes to an mc/* branch write that
-# branch's cache. Automerged Dependabot PRs merge with the workflow token, which starts no push
-# run, so a branch can go a week without one; its next PR then downloads every dependency at once
-# and Maven Central answers with HTTP 429. Dispatching Check Code on each branch keeps every
-# cache alive under the same job keys a PR restores from.
+# The only workflow that writes the Gradle cache: one Gradle home per mc/* branch, which every
+# Check Code job restores read-only. GitHub deletes a cache nobody has read for 7 days, and
+# automerged Dependabot PRs merge with the workflow token, which starts no push run, so pushes
+# alone can leave a branch without a cache; its next PR then downloads every dependency at once
+# and Maven Central answers with HTTP 429. The schedule re-warms every branch well inside 7 days.
 
 on:
+  push:
+    branches: ['mc/**']
   schedule:
-    # Every third day of the month: never more than 3 days apart, well inside the 7-day expiry.
+    # Every third day of the month: never more than 3 days apart.
     - cron: '23 7 */3 * *'
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
-  actions: write
   contents: read
 
+env:
+  # Must match check-code.yml, whose jobs restore this entry.
+  GRADLE_BUILD_ACTION_CACHE_KEY_JOB: logistics
+  GRADLE_BUILD_ACTION_CACHE_KEY_JOB_INSTANCE: gradle-home
+
 jobs:
-  warm:
+  dispatch:
+    name: dispatch to every mc/* branch
+    # A scheduled run sees only the default branch's cache scope, so it re-runs this workflow on
+    # each branch, where the warm job saves under that branch's own scope.
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
     steps:
-      - name: Dispatch Check Code on every mc/* branch
+      - name: Dispatch on every mc/* branch
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -36,12 +53,11 @@ jobs:
 
           failed=()
           while IFS= read -r branch; do
-            # A branch whose check-code.yml predates the workflow_dispatch trigger refuses the
-            # dispatch: port this workflow's change to it.
-            if gh workflow run check-code.yml --repo "$REPO" --ref "$branch"; then
-              echo "Dispatched Check Code on $branch"
+            # A branch without this workflow refuses the dispatch: port it there.
+            if gh workflow run warm-gradle-cache.yml --repo "$REPO" --ref "$branch"; then
+              echo "Dispatched on $branch"
             else
-              echo "::warning::Could not dispatch Check Code on $branch"
+              echo "::warning::Could not dispatch on $branch"
               failed+=("$branch")
             fi
           done <<< "$branches"
@@ -50,3 +66,32 @@ jobs:
             echo "::error::Cache not warmed on: ${failed[*]}"
             exit 1
           fi
+
+  warm:
+    name: warm (${{ github.ref_name }})
+    if: github.event_name != 'schedule' && startsWith(github.ref, 'refs/heads/mc/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          token: ${{ github.token }}
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c
+        with:
+          cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
+          cache-read-only: false
+          # Prune unused files before saving even when the build fails, so a red branch still
+          # leaves a lean entry.
+          cache-cleanup: always
+
+      # Resolves what every Check Code job needs (formatter, Minecraft and Loom/ModDev setup,
+      # unit-test and GameTest classpaths) without running any tests.
+      - name: Resolve and compile
+        run: ./gradlew lint testClasses gametestClasses --continue --console=plain
