@@ -5,7 +5,7 @@
     "id": "logistics:core/bitumen",
     "count": 3
   },
-  "energy": 4000,
+  "energy": 4800,
   "byproduct": {
     "id": "minecraft:flint",
     "chance": 0.5

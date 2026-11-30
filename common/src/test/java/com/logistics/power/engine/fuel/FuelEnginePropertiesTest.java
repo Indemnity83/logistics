@@ -38,10 +38,10 @@ class FuelEnginePropertiesTest {
 
     @Test
     void fuelTiersByConventionalTag() {
-        assertThat(FuelEngineFuels.forTags(inTags("fuel"))).isEqualTo(new FuelEngineFuel(150_000L, 2.25));
-        assertThat(FuelEngineFuels.forTags(inTags("biofuel"))).isEqualTo(new FuelEngineFuel(80_000L, 1.5));
-        assertThat(FuelEngineFuels.forTags(inTags("crude_oil"))).isEqualTo(new FuelEngineFuel(40_000L, 3.0));
-        assertThat(FuelEngineFuels.forTags(inTags("oil"))).isEqualTo(new FuelEngineFuel(40_000L, 3.0));
+        assertThat(FuelEngineFuels.forTags(inTags("fuel"))).isEqualTo(new FuelEngineFuel(300_000L, 2.25));
+        assertThat(FuelEngineFuels.forTags(inTags("biofuel"))).isEqualTo(new FuelEngineFuel(160_000L, 1.5));
+        assertThat(FuelEngineFuels.forTags(inTags("crude_oil"))).isEqualTo(new FuelEngineFuel(80_000L, 3.0));
+        assertThat(FuelEngineFuels.forTags(inTags("oil"))).isEqualTo(new FuelEngineFuel(80_000L, 3.0));
         assertThat(FuelEngineFuels.forTags(inTags("diesel", "ethanol", "plantoil"))).isNull();
         assertThat(FuelEngineFuels.forTags(inTags())).isNull();
     }
@@ -49,9 +49,9 @@ class FuelEnginePropertiesTest {
     @Test
     void fluidInSeveralFuelTagsBurnsAsTheBest() {
         assertThat(FuelEngineFuels.forTags(inTags("oil", "biofuel", "fuel")))
-                .isEqualTo(new FuelEngineFuel(150_000L, 2.25));
+                .isEqualTo(new FuelEngineFuel(300_000L, 2.25));
         assertThat(FuelEngineFuels.forTags(inTags("crude_oil", "biofuel")))
-                .isEqualTo(new FuelEngineFuel(80_000L, 1.5));
+                .isEqualTo(new FuelEngineFuel(160_000L, 1.5));
     }
 
     private static Predicate<TagKey<Fluid>> inTags(String... paths) {

@@ -5,7 +5,7 @@
     "id": "minecraft:sand",
     "count": 1
   },
-  "energy": 4000,
+  "energy": 4800,
   "byproduct": {
     "id": "minecraft:flint",
     "chance": 0.15

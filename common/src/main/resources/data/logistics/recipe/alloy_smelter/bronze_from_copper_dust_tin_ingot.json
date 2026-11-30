@@ -5,5 +5,5 @@
     "#c:ingots/tin"
   ],
   "result": { "id": "logistics:core/bronze_ingot", "count": 4 },
-  "energy": 4000
+  "energy": 4800
 }

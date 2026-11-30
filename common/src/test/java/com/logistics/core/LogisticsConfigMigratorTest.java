@@ -25,6 +25,8 @@ class LogisticsConfigMigratorTest {
         LogisticsCore.CONFIG.REDSTONE_OUTPUT, LogisticsCore.CONFIG.CRASH_REPORTING_ENABLED,
         LogisticsPower.CONFIG.BATTERY_BASIC_CAPACITY, LogisticsPower.CONFIG.BATTERY_BASIC_MAX_IO,
         LogisticsPower.CONFIG.BATTERY_BASIC_OUTPUT_PER_SIDE,
+        LogisticsPower.CONFIG.CABLE_BASIC_TRANSFER, LogisticsPower.CONFIG.CABLE_CONDUCTIVE_TRANSFER,
+        LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT,
     };
 
     @BeforeEach
@@ -139,5 +141,39 @@ class LogisticsConfigMigratorTest {
 
     private static <T> T valueOf(ConfigKey<T> key) {
         return ConfigRegistry.config(key.configId()).get(key);
+    }
+
+    @Test
+    @DisplayName("retuned defaults: a value at the old default moves, a tuned value stays")
+    void retunedDefaultsMoveOnlyUntouchedValues() {
+        LogisticsConfigMigrator.mapRetunedDefault("test-pass", LogisticsPower.CONFIG.CABLE_BASIC_TRANSFER, 30L);
+        LogisticsConfigMigrator.mapRetunedDefault("test-pass", LogisticsPower.CONFIG.CABLE_CONDUCTIVE_TRANSFER, 60L);
+        ConfigRegistry.config(LogisticsPower.CONFIG.CABLE_BASIC_TRANSFER.configId())
+                .set(LogisticsPower.CONFIG.CABLE_BASIC_TRANSFER, 30L); // untouched old default on disk
+        ConfigRegistry.config(LogisticsPower.CONFIG.CABLE_CONDUCTIVE_TRANSFER.configId())
+                .set(LogisticsPower.CONFIG.CABLE_CONDUCTIVE_TRANSFER, 75L); // the player tuned it
+
+        int moved = LogisticsConfigMigrator.applyRetunes("test-pass");
+
+        assertThat(moved).isEqualTo(1);
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.CABLE_BASIC_TRANSFER))
+                .isEqualTo(LogisticsPower.CONFIG.CABLE_BASIC_TRANSFER.definition().defaultValue());
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.CABLE_CONDUCTIVE_TRANSFER)).isEqualTo(75L);
+    }
+
+    @Test
+    @DisplayName("retuned defaults: a raised min/max pair moves max first so the min fits")
+    void retunedPairMovesBothHalves() {
+        LogisticsConfigMigrator.mapRetunedDefault("test-pass", LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT, 10.0);
+        LogisticsConfigMigrator.mapRetunedDefault("test-pass", LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, 3.0);
+        var stirling = ConfigRegistry.config(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT.configId());
+        stirling.set(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT, 3.0);
+        stirling.set(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT, 10.0);
+
+        assertThat(LogisticsConfigMigrator.applyRetunes("test-pass")).isEqualTo(2);
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT))
+                .isEqualTo(LogisticsPower.CONFIG.STIRLING_MAX_OUTPUT.definition().defaultValue());
+        assertThat(LogisticsConfigHost.get(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT))
+                .isEqualTo(LogisticsPower.CONFIG.STIRLING_MIN_OUTPUT.definition().defaultValue());
     }
 }

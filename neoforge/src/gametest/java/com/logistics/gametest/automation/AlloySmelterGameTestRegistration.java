@@ -23,9 +23,9 @@ public final class AlloySmelterGameTestRegistration {
         new GameTestCase(
             "automation/alloy_smelter_inputs_are_order_independent", 60, AlloySmelterGameTestBody::testInputsAreOrderIndependent),
         new GameTestCase(
-            "automation/alloy_smelter_smelts_iron_ore_with_sand_flux", 240, AlloySmelterGameTestBody::testSmeltsIronOreWithSandFlux),
+            "automation/alloy_smelter_smelts_iron_ore_with_sand_flux", 270, AlloySmelterGameTestBody::testSmeltsIronOreWithSandFlux),
         new GameTestCase(
-            "automation/alloy_smelter_alloys_copper_and_tin_into_bronze", 240, AlloySmelterGameTestBody::testAlloysCopperAndTinIntoBronze),
+            "automation/alloy_smelter_alloys_copper_and_tin_into_bronze", 270, AlloySmelterGameTestBody::testAlloysCopperAndTinIntoBronze),
         new GameTestCase(
             "automation/alloy_smelter_smelts_iron_ore_via_real_engine_and_hoppers",
             280,

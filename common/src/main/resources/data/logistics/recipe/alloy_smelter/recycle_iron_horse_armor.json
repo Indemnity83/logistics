@@ -3,5 +3,5 @@
   "ingredients": [ "minecraft:iron_horse_armor", "#c:sands" ],
   "result": { "id": "minecraft:iron_ingot", "count": 2 },
   "byproduct": { "id": "logistics:core/slag", "chance": 0.15 },
-  "energy": 6000
+  "energy": 7200
 }

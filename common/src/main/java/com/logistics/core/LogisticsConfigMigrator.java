@@ -44,6 +44,14 @@ public final class LogisticsConfigMigrator {
     /** Per-domain config files whose keys moved into subsections, keyed by path under {@code config/logistics/}. */
     private static final Map<String, List<Consumer<JsonObject>>> SPLITS = new LinkedHashMap<>();
 
+    /** The 0.9.0 energy rescale to Ender IO's figures; domains register its retuned defaults under this name. */
+    public static final String ENERGY_RESCALE_0_9_0 = "0.9.0-energy";
+
+    private record Retune<T>(ConfigKey<T> key, T oldDefault) {}
+
+    /** Defaults changed by a balance pass, keyed by the pass name. */
+    private static final Map<String, List<Retune<?>>> RETUNES = new LinkedHashMap<>();
+
     private LogisticsConfigMigrator() {}
 
     /** Register a legacy {@code group.field} → {@code key} mapping (called by domains at config registration). */
@@ -107,6 +115,7 @@ public final class LogisticsConfigMigrator {
         SCALARS.clear();
         PAIRS.clear();
         SPLITS.clear();
+        RETUNES.clear();
     }
 
     private static void applyScalar(JsonObject root, Scalar scalar) {
@@ -208,6 +217,67 @@ public final class LogisticsConfigMigrator {
                 LOGGER.warn("Skipped a legacy value from {} during split migration", legacyFile, e);
             }
         }
+    }
+
+    // ==================== Retuned defaults ====================
+
+
+    /**
+     * Register a default that a balance pass changed.
+     *
+     * <p>Configory writes every value to disk, defaults included, so a player who never touched the key
+     * still holds the old default and would never see the new one. {@link #migrateRetunedDefaults()} moves
+     * a value still equal to {@code oldDefault} to the key's current default, once per pass, and leaves any
+     * other value alone. Register a min/max pair's max before its min so the raised min fits under it.
+     *
+     * @param pass names the balance pass, e.g. {@code 0.9.0-energy}; its marker file makes the move one-time
+     */
+    public static <T> void mapRetunedDefault(String pass, ConfigKey<T> key, T oldDefault) {
+        RETUNES.computeIfAbsent(pass, p -> new ArrayList<>()).add(new Retune<>(key, oldDefault));
+    }
+
+    /** Apply every registered balance pass that has not run yet, then mark it done. */
+    public static void migrateRetunedDefaults() {
+        Path configRoot = PlatformService.INSTANCE.configDir().resolve(LogisticsConfigHost.MOD_ID);
+        RETUNES.keySet().forEach(pass -> {
+            Path marker = configRoot.resolve(".retuned-" + pass);
+            if (Files.exists(marker)) {
+                return;
+            }
+            try {
+                int moved = applyRetunes(pass);
+                LogisticsConfigHost.domainConfigs().forEach(Config::save);
+                Files.createDirectories(configRoot);
+                Files.writeString(marker, "Defaults of balance pass " + pass + " applied; delete to apply again.\n");
+                LOGGER.info("Balance pass {}: moved {} config value(s) from the old default to the new one", pass, moved);
+            } catch (Exception e) {
+                LOGGER.error("Failed to apply balance pass {}; continuing with current config", pass, e);
+            }
+        });
+    }
+
+    /** Move each of the pass's keys still at its old default to the new default. Package-visible for tests. */
+    static int applyRetunes(String pass) {
+        int moved = 0;
+        for (Retune<?> retune : RETUNES.getOrDefault(pass, List.of())) {
+            try {
+                if (applyRetune(retune)) {
+                    moved++;
+                }
+            } catch (RuntimeException e) {
+                LOGGER.warn("Skipped retuned default {} in balance pass {}", retune.key().path().fullPath(), pass, e);
+            }
+        }
+        return moved;
+    }
+
+    private static <T> boolean applyRetune(Retune<T> retune) {
+        ConfigKey<T> key = retune.key();
+        Config config = ConfigRegistry.config(key.configId());
+        if (!Objects.equals(config.get(key), retune.oldDefault())) {
+            return false;
+        }
+        return config.trySet(key.path().fullPath(), key.definition().defaultValue());
     }
 
     private static void applySplitScalar(JsonObject root, String field, ConfigKey<?> key) {

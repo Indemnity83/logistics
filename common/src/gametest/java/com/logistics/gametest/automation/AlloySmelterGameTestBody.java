@@ -99,8 +99,8 @@ public class AlloySmelterGameTestBody {
         smelter.setItem(INPUT_A, new ItemStack(Items.IRON_ORE));
         smelter.setItem(INPUT_B, new ItemStack(Items.SAND));
 
-        // iron_from_ore.json costs 4,000 RF at 20 RF/t -> 200 ticks; 210 leaves setup slack.
-        context.runAfterDelay(210, () -> {
+        // iron_from_ore.json costs 4,800 RF at 20 RF/t -> 240 ticks; 250 leaves setup slack.
+        context.runAfterDelay(250, () -> {
             if (!smelter.getItem(INPUT_A).isEmpty() || !smelter.getItem(INPUT_B).isEmpty()) {
                 context.fail("Both inputs should be consumed after smelting");
                 return;
@@ -111,8 +111,8 @@ public class AlloySmelterGameTestBody {
                 return;
             }
             long spent = filledEnergy - smelter.energyStorage(null).getAmount();
-            if (spent != 4_000) {
-                context.fail("Smelting iron ore should cost exactly 4,000 RF, spent: " + spent);
+            if (spent != 4_800) {
+                context.fail("Smelting iron ore should cost exactly 4,800 RF, spent: " + spent);
                 return;
             }
             context.succeed();
@@ -133,7 +133,7 @@ public class AlloySmelterGameTestBody {
         smelter.setItem(INPUT_A, new ItemStack(Items.COPPER_INGOT, 3));
         smelter.setItem(INPUT_B, new ItemStack(LogisticsCore.ITEM.TIN_INGOT));
 
-        context.runAfterDelay(210, () -> {
+        context.runAfterDelay(250, () -> {
             if (!smelter.getItem(INPUT_A).isEmpty() || !smelter.getItem(INPUT_B).isEmpty()) {
                 context.fail("Both inputs (3 copper, 1 tin) should be consumed after alloying");
                 return;
@@ -148,8 +148,8 @@ public class AlloySmelterGameTestBody {
                 return;
             }
             long spent = filledEnergy - smelter.energyStorage(null).getAmount();
-            if (spent != 4_000) {
-                context.fail("Alloying bronze should cost exactly 4,000 RF, spent: " + spent);
+            if (spent != 4_800) {
+                context.fail("Alloying bronze should cost exactly 4,800 RF, spent: " + spent);
                 return;
             }
             context.succeed();
