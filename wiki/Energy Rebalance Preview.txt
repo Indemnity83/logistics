@@ -9,7 +9,6 @@ A pass over every recipe, engine and machine turned up these problems at the old
 * '''Lava was close to free energy.''' The [[Crucible]] melted Netherrack into a lava bucket for 60,000 RF, and a [[Magmatic Engine]] made 200,000–300,000 RF from it. Magma blocks were cheaper still.
 * '''The Steam Engine was the worse engine.''' The [[Stirling Engine]] got more RF per coal (16,000 against 12,800) and cost almost nothing to build. The [[Steam Engine]] was faster, but used its fuel worse.
 * '''A Basic Cable could not carry a Steam Engine.''' The engine made 40 RF/t and the cable carried 30.
-* '''The Conductive Battery never paid for itself.''' The Caterium in it cost about 760,000 RF of machine work to make, and it stored 400,000.
 * '''The Kiln burned more coal than a vanilla furnace.''' It smelted about 6 items per coal of engine power against the furnace's 8.
 
 == How the numbers were chosen ==
@@ -19,7 +18,6 @@ The new numbers follow a few rules, so each tier has a clear job:
 * '''Every upgrade is better on every axis.''' The Steam Engine now beats the Stirling Engine on both speed and fuel.
 * '''No fuel chain loses energy, and none makes it from nothing.''' Processing a fuel should pay off, but melting a common block should never out-produce the engine it feeds.
 * '''Network tiers do real work.''' A Basic Cable carries two Steam Engines; each cable tier doubles the last.
-* '''A battery stores more than it costs to make.'''
 
 == Engines ==
 {| class="wikitable"
@@ -97,7 +95,7 @@ One Stirling Engine runs two 20 RF/t machines; one Steam Engine runs four.
 | [[Batteries|Deep Battery]] || 32,000,000 RF, 16,000 RF/t || 6,400,000 RF, 8,000 RF/t
 |}
 
-A Basic Battery runs one 20 RF/t machine for about 20 minutes. The Conductive Battery's Caterium still costs about 910,000 RF to make, but it now stores 2,000,000.
+A Basic Battery runs one 20 RF/t machine for about 20 minutes.
 
 == Fuel chains ==
 RF spent in machines to make each fuel, against the RF its engine gives back:
