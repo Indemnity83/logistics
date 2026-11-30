@@ -1,0 +1,52 @@
+name: Warm Gradle Cache
+
+# GitHub deletes a cache nobody has read for 7 days, and only pushes to an mc/* branch write that
+# branch's cache. Automerged Dependabot PRs merge with the workflow token, which starts no push
+# run, so a branch can go a week without one; its next PR then downloads every dependency at once
+# and Maven Central answers with HTTP 429. Dispatching Check Code on each branch keeps every
+# cache alive under the same job keys a PR restores from.
+
+on:
+  schedule:
+    # Every third day of the month: never more than 3 days apart, well inside the 7-day expiry.
+    - cron: '23 7 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch Check Code on every mc/* branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          branches=$(gh api --paginate "repos/$REPO/branches" --jq '.[].name | select(startswith("mc/"))')
+          if [[ -z "$branches" ]]; then
+            echo "::error::No mc/* branches found."
+            exit 1
+          fi
+
+          failed=()
+          while IFS= read -r branch; do
+            # A branch whose check-code.yml predates the workflow_dispatch trigger refuses the
+            # dispatch: port this workflow's change to it.
+            if gh workflow run check-code.yml --repo "$REPO" --ref "$branch"; then
+              echo "Dispatched Check Code on $branch"
+            else
+              echo "::warning::Could not dispatch Check Code on $branch"
+              failed+=("$branch")
+            fi
+          done <<< "$branches"
+
+          if (( ${#failed[@]} > 0 )); then
+            echo "::error::Cache not warmed on: ${failed[*]}"
+            exit 1
+          fi
