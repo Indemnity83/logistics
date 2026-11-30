@@ -65,7 +65,7 @@ class SequentialFabricatorRecipeSpotCheckTest {
      * @see <a href="https://logistics.fandom.com/wiki/Sequential_Fabricator#Recipes">wiki/Sequential Fabricator.txt § Recipes</a>
      */
     @Test
-    @DisplayName("redstone chipset needs only redstone at 10,000 RF")
+    @DisplayName("redstone chipset needs only redstone at 12,000 RF")
     void redstoneChipsetMatchesWiki() throws IOException {
         JsonObject recipe = loadRecipe("data/logistics/recipe/fabricator/redstone_chipset.json");
 
@@ -77,7 +77,7 @@ class SequentialFabricatorRecipeSpotCheckTest {
 
         JsonObject result = recipe.getAsJsonObject("result");
         assertThat(result.get("id").getAsString()).isEqualTo("logistics:core/redstone_chipset");
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(10_000);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(12_000);
     }
 
     /**
@@ -87,7 +87,7 @@ class SequentialFabricatorRecipeSpotCheckTest {
      * @see <a href="https://logistics.fandom.com/wiki/Sequential_Fabricator#Recipes">wiki/Sequential Fabricator.txt § Recipes</a>
      */
     @Test
-    @DisplayName("netherite chipset needs redstone and a netherite ingot at 120,000 RF")
+    @DisplayName("netherite chipset needs redstone and a netherite ingot at 144,000 RF")
     void netheriteChipsetMatchesWiki() throws IOException {
         JsonObject recipe = loadRecipe("data/logistics/recipe/fabricator/netherite_chipset.json");
 
@@ -100,6 +100,6 @@ class SequentialFabricatorRecipeSpotCheckTest {
 
         JsonObject result = recipe.getAsJsonObject("result");
         assertThat(result.get("id").getAsString()).isEqualTo("logistics:core/netherite_chipset");
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(120_000);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(144_000);
     }
 }

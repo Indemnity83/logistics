@@ -26,7 +26,7 @@ import java.util.Optional;
  */
 public class MaceratorRecipeWrapper extends AbstractLogisticsRecipe<SingleRecipeInput> {
 
-    public static final int DEFAULT_ENERGY = 2000;
+    public static final int DEFAULT_ENERGY = 2400;
     public static final float DEFAULT_EXPERIENCE = 0.0f;
     public static final int DEFAULT_INGREDIENT_COUNT = 1;
 

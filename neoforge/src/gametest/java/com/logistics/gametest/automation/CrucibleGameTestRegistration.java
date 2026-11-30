@@ -40,7 +40,7 @@ public final class CrucibleGameTestRegistration {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Crucible#Lava_.26_water">wiki/Crucible.txt § Lava & water</a>
     */
-    @GameTest(template = "empty", batch = "crucible", timeoutTicks = 60)
+    @GameTest(template = "empty", batch = "crucible", timeoutTicks = 80)
     public static void testMeltsIceIntoWater(GameTestHelper context) {
         CrucibleGameTestBody.testMeltsIceIntoWater(context);
     }

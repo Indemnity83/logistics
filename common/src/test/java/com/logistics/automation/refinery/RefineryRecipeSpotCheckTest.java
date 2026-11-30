@@ -75,7 +75,7 @@ class RefineryRecipeSpotCheckTest {
         assertThat(result.get("fluid").getAsString()).isEqualTo("logistics:core/bio_fuel");
         assertThat(result.get("amount").getAsInt()).isEqualTo(100);
 
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(5_000);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(2_400);
         assertThat(recipe.has("byproduct")).isFalse();
     }
 
@@ -99,7 +99,7 @@ class RefineryRecipeSpotCheckTest {
         assertThat(result.get("fluid").getAsString()).isEqualTo("logistics:core/fuel_oil");
         assertThat(result.get("amount").getAsInt()).isEqualTo(150);
 
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(5_000);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(6_000);
 
         JsonObject byproduct = recipe.getAsJsonObject("byproduct");
         assertThat(byproduct.get("id").getAsString()).isEqualTo("logistics:core/tar");

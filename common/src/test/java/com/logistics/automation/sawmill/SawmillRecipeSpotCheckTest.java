@@ -39,12 +39,12 @@ class SawmillRecipeSpotCheckTest extends MinecraftTestEnvironment {
      * @see <a href="https://logistics.fandom.com/wiki/Sawmill#Wood_.E2.86.92_planks">wiki/Sawmill.txt § Wood → planks</a>
      */
     @Test
-    @DisplayName("oak log saws into 6 planks with a guaranteed sawdust byproduct at 3,000 RF")
+    @DisplayName("oak log saws into 6 planks with a guaranteed sawdust byproduct at 3,600 RF")
     void oakLogMatchesWikiMillingTable() throws IOException {
         JsonObject recipe = loadRecipe("oak.json");
 
         assertThat(RecipeJson.ingredient(recipe.getAsJsonObject("ingredient"))).isEqualTo("#minecraft:oak_logs");
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(3_000); // within the wiki's 2,000-3,000 RF range
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(3_600);
 
         JsonObject result = recipe.getAsJsonObject("result");
         assertThat(result.get("id").getAsString()).isEqualTo("minecraft:oak_planks");

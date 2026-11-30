@@ -7,7 +7,7 @@
     "id": "logistics:core/lapis_dust",
     "count": 8
   },
-  "energy": 2000,
+  "energy": 2400,
   "experience": 0.2,
   "byproduct": {
     "id": "logistics:core/sulfur_dust",

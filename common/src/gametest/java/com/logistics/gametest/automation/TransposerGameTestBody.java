@@ -38,10 +38,10 @@ public class TransposerGameTestBody {
     // The transposer is precharged to capacity before each positive-path test.
     private static final long FULL_ENERGY = 1_000_000L;
     // How long the "nothing should happen" tests wait before checking that nothing did. Every bucket
-    // recipe costs 800 RF at 20 RF/t, so a run takes 40 ticks — long enough that one would have
+    // recipe costs 1,000 RF at 20 RF/t, so a run takes 50 ticks — long enough that one would have
     // finished by now. Tests that expect a run to finish poll instead of waiting a fixed span; at
     // only five ticks of slack, a fixed deadline fails whenever the machine loses a few ticks.
-    private static final int NO_OP_DELAY = 45;
+    private static final int NO_OP_DELAY = 55;
 
     private static TransposerBlockEntity place(GameTestHelper context, BlockPos pos) {
         context.setBlock(pos, LogisticsAutomation.BLOCK.TRANSPOSER);
@@ -105,8 +105,8 @@ public class TransposerGameTestBody {
                 return;
             }
             long spent = filledEnergy - be.energyStorage(null).getAmount();
-            if (spent != 800) {
-                context.fail("Filling a bucket should cost exactly 800 RF, spent: " + spent);
+            if (spent != 1_000) {
+                context.fail("Filling a bucket should cost exactly 1,000 RF, spent: " + spent);
             }
         });
     }

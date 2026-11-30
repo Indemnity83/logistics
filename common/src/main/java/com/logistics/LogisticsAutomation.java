@@ -129,7 +129,7 @@ public final class LogisticsAutomation extends LogisticsMod implements DomainBoo
         public static final ConfigKey<Long> MACERATOR_MAX_ENERGY_INPUT =
                 macerator.defineLong("max_energy_input", 128L).min(1L).describe("Max RF/t accepted from the network").register();
         public static final ConfigKey<Long> MACERATOR_ENERGY_PER_TICK =
-                macerator.defineLong("energy_per_tick", 10L).min(1L).maxValueOf(() -> CONFIG.MACERATOR_ENERGY_CAPACITY).describe("RF/t spent processing (higher = faster)").register();
+                macerator.defineLong("energy_per_tick", 20L).min(1L).maxValueOf(() -> CONFIG.MACERATOR_ENERGY_CAPACITY).describe("RF/t spent processing (higher = faster)").register();
 
         // Kiln
         public static final ConfigKey<Long> KILN_ENERGY_CAPACITY =
@@ -139,7 +139,7 @@ public final class LogisticsAutomation extends LogisticsMod implements DomainBoo
         public static final ConfigKey<Long> KILN_ENERGY_PER_TICK =
                 kiln.defineLong("energy_per_tick", 20L).min(1L).maxValueOf(() -> CONFIG.KILN_ENERGY_CAPACITY).describe("RF/t spent processing (higher = faster)").register();
         public static final ConfigKey<Long> KILN_RF_PER_COOK_TICK =
-                kiln.defineLong("rf_per_cook_tick", 10L).min(1L).describe("RF per vanilla smelting cook-tick (recipe energy = cook time x this)").register();
+                kiln.defineLong("rf_per_cook_tick", 8L).min(1L).describe("RF per vanilla smelting cook-tick (recipe energy = cook time x this)").register();
 
         // Sawmill
         public static final ConfigKey<Long> SAWMILL_ENERGY_CAPACITY =
@@ -250,6 +250,9 @@ public final class LogisticsAutomation extends LogisticsMod implements DomainBoo
                 .register();
 
         static void register() {
+            String pass = LogisticsConfigMigrator.ENERGY_RESCALE_0_9_0;
+            LogisticsConfigMigrator.mapRetunedDefault(pass, MACERATOR_ENERGY_PER_TICK, 10L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, KILN_RF_PER_COOK_TICK, 10L);
             LogisticsConfigMigrator.mapLegacy("quarry", "area", QUARRY_AREA);
             LogisticsConfigMigrator.mapLegacy("quarry", "energyPerBlock", QUARRY_ENERGY_PER_BLOCK);
             LogisticsConfigMigrator.mapLegacy("quarry", "energyMultiplier", QUARRY_ENERGY_MULTIPLIER);

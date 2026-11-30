@@ -115,8 +115,8 @@ public class SawmillGameTestBody {
         long filledEnergy = energy.getAmount();
         sawmill.setItem(INPUT, new ItemStack(Items.OAK_LOG));
 
-        // Oak logs cost 3,000 RF and saw in 150 ticks at 20 RF/t -> 6 planks + sawdust byproduct.
-        context.runAfterDelay(170, () -> {
+        // Oak logs cost 3,600 RF and saw in 180 ticks at 20 RF/t -> 6 planks + sawdust byproduct.
+        context.runAfterDelay(200, () -> {
             if (!sawmill.getItem(INPUT).isEmpty()) {
                 context.fail("Input log should be consumed");
                 return;
@@ -132,8 +132,8 @@ public class SawmillGameTestBody {
                 return;
             }
             long spent = filledEnergy - energy.getAmount();
-            if (spent != 3_000) {
-                context.fail("Oak log should cost exactly 3,000 RF (within the wiki's 2,000-3,000 range), spent: " + spent);
+            if (spent != 3_600) {
+                context.fail("Oak log should cost exactly 3,600 RF, spent: " + spent);
                 return;
             }
             context.succeed();
@@ -191,8 +191,8 @@ public class SawmillGameTestBody {
         }
         sawmill.setItem(INPUT, new ItemStack(Items.KELP, 8));
 
-        // Pulped-biomass recipes cost 2,000 RF and saw in 100 ticks at 20 RF/t -> 1 pulped biomass.
-        context.runAfterDelay(120, () -> {
+        // Pulped-biomass recipes cost 2,400 RF and saw in 120 ticks at 20 RF/t -> 1 pulped biomass.
+        context.runAfterDelay(140, () -> {
             if (!sawmill.getItem(INPUT).isEmpty()) {
                 context.fail("Kelp input should be consumed, got " + sawmill.getItem(INPUT));
                 return;

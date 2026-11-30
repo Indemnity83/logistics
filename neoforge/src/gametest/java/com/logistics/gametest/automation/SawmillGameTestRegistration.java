@@ -46,7 +46,7 @@ public final class SawmillGameTestRegistration {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Sawmill#Usage">wiki/Sawmill.txt § Usage</a>
     */
-    @GameTest(template = "empty", batch = "sawmill", timeoutTicks = 200)
+    @GameTest(template = "empty", batch = "sawmill", timeoutTicks = 220)
     public static void testSawsLogIntoPlanksAndByproduct(GameTestHelper context) {
         SawmillGameTestBody.testSawsLogIntoPlanksAndByproduct(context);
     }
@@ -67,12 +67,12 @@ public final class SawmillGameTestRegistration {
         SawmillGameTestBody.testAcceptsSingleKelpFromAPipeProbe(context);
     }
 
-    @GameTest(template = "empty", batch = "sawmill", timeoutTicks = 150)
+    @GameTest(template = "empty", batch = "sawmill", timeoutTicks = 160)
     public static void testPulpsKelpIntoBiomass(GameTestHelper context) {
         SawmillGameTestBody.testPulpsKelpIntoBiomass(context);
     }
 
-    @GameTest(template = "empty", batch = "sawmill", timeoutTicks = 150)
+    @GameTest(template = "empty", batch = "sawmill", timeoutTicks = 160)
     public static void testPulpsSeedsIntoBiomass(GameTestHelper context) {
         SawmillGameTestBody.testPulpsSeedsIntoBiomass(context);
     }

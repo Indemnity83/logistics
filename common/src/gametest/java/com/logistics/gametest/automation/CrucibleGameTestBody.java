@@ -85,8 +85,8 @@ public class CrucibleGameTestBody {
         long filledEnergy = crucible.energyStorage(null).getAmount();
         crucible.setItem(INPUT_SLOT, new ItemStack(Items.ICE));
 
-        // ice.json costs 1,600 RF at 40 RF/t -> 40 ticks; 50 leaves setup slack.
-        context.runAfterDelay(50, () -> {
+        // ice.json costs 1,920 RF at 40 RF/t -> 48 ticks; 60 leaves setup slack.
+        context.runAfterDelay(60, () -> {
             if (!crucible.getItem(INPUT_SLOT).isEmpty()) {
                 context.fail("Input ice should be consumed after melting");
                 return;
@@ -97,8 +97,8 @@ public class CrucibleGameTestBody {
                 return;
             }
             long spent = filledEnergy - crucible.energyStorage(null).getAmount();
-            if (spent != 1_600) {
-                context.fail("Melting ice should cost exactly 1,600 RF, spent: " + spent);
+            if (spent != 1_920) {
+                context.fail("Melting ice should cost exactly 1,920 RF, spent: " + spent);
                 return;
             }
             context.succeed();

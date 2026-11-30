@@ -38,7 +38,7 @@ public class SawmillGameTest {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Sawmill#Usage">wiki/Sawmill.txt § Usage</a>
     */
-    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 200)
+    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 220)
     public void testSawsLogIntoPlanksAndByproduct(GameTestHelper context) {
         SawmillGameTestBody.testSawsLogIntoPlanksAndByproduct(context);
     }
@@ -59,12 +59,12 @@ public class SawmillGameTest {
         SawmillGameTestBody.testAcceptsSingleKelpFromAPipeProbe(context);
     }
 
-    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 150)
+    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 160)
     public void testPulpsKelpIntoBiomass(GameTestHelper context) {
         SawmillGameTestBody.testPulpsKelpIntoBiomass(context);
     }
 
-    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 150)
+    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 160)
     public void testPulpsSeedsIntoBiomass(GameTestHelper context) {
         SawmillGameTestBody.testPulpsSeedsIntoBiomass(context);
     }

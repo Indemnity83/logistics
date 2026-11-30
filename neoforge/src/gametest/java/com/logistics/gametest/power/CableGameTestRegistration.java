@@ -206,8 +206,8 @@ public final class CableGameTestRegistration {
 
     /** A Conductive Cable carries exactly 60 RF/t. */
     @GameTest(template = "empty", batch = "cable", timeoutTicks = 80)
-    public static void testConductiveCableCarriesSixtyRfPerTick(GameTestHelper context) {
-        CableGameTestBody.testConductiveCableCarriesSixtyRfPerTick(context);
+    public static void testConductiveCableCarriesItsGradeRate(GameTestHelper context) {
+        CableGameTestBody.testConductiveCableCarriesItsGradeRate(context);
     }
 
     /** A Conductive Cable caps a run that starts on a Deep Cable. */

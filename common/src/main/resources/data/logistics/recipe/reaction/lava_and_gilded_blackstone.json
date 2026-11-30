@@ -7,6 +7,6 @@
   "reagent": {
     "item": "minecraft:gilded_blackstone"
   },
-  "energy": 80000,
+  "energy": 160000,
   "time": 800
 }

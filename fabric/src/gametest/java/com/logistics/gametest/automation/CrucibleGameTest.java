@@ -32,7 +32,7 @@ public class CrucibleGameTest {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Crucible#Lava_.26_water">wiki/Crucible.txt § Lava & water</a>
     */
-    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 60)
+    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 80)
     public void testMeltsIceIntoWater(GameTestHelper context) {
         CrucibleGameTestBody.testMeltsIceIntoWater(context);
     }

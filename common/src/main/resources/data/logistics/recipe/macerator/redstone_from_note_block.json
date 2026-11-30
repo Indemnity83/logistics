@@ -7,7 +7,7 @@
     "id": "minecraft:redstone",
     "count": 1
   },
-  "energy": 4000,
+  "energy": 4800,
   "byproduct": {
     "id": "logistics:core/sawdust",
     "chance": 4.0

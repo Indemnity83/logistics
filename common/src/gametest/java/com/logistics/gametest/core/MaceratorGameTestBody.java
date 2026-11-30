@@ -144,8 +144,8 @@ public class MaceratorGameTestBody {
         long filledEnergy = energy.getAmount();
         macerator.setItem(INPUT_SLOT, new ItemStack(Items.IRON_ORE));
 
-        // iron_dust.json costs 2000 RF at 10 RF/t -> 200 ticks; 220 leaves setup slack.
-        context.runAfterDelay(220, () -> {
+        // iron_dust.json costs 2400 RF at 20 RF/t -> 120 ticks; 140 leaves setup slack.
+        context.runAfterDelay(140, () -> {
             if (!macerator.getItem(INPUT_SLOT).isEmpty()) {
                 context.fail("Input ore should be consumed after maceration");
                 return;
@@ -156,8 +156,8 @@ public class MaceratorGameTestBody {
                 return;
             }
             long spent = filledEnergy - energy.getAmount();
-            if (spent != 2_000) {
-                context.fail("Grinding iron ore should cost exactly 2,000 RF, spent: " + spent);
+            if (spent != 2_400) {
+                context.fail("Grinding iron ore should cost exactly 2,400 RF, spent: " + spent);
                 return;
             }
             context.succeed();

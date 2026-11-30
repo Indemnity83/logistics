@@ -127,8 +127,8 @@ public class RefineryGameTestBody {
         chargeFully(refinery);
         long filledEnergy = refinery.energyStorage(null).getAmount();
 
-        // 5,000 RF at 20 RF/t -> 250 ticks; 270 leaves setup slack.
-        context.runAfterDelay(270, () -> {
+        // 2,400 RF at 20 RF/t -> 120 ticks; 140 leaves setup slack.
+        context.runAfterDelay(140, () -> {
             if (refinery.tank().getAmount() != FluidUnits.mb(100)
                     || refinery.tank().getFluidKey().getFluid() != bioFuel()) {
                 context.fail("Refinery output tank should hold 100 mB of bio fuel, got: "
@@ -146,8 +146,8 @@ public class RefineryGameTestBody {
                 }
             }
             long spent = filledEnergy - refinery.energyStorage(null).getAmount();
-            if (spent != 5_000) {
-                context.fail("Distilling liquid biomass should cost exactly 5,000 RF, spent: " + spent);
+            if (spent != 2_400) {
+                context.fail("Distilling liquid biomass should cost exactly 2,400 RF, spent: " + spent);
                 return;
             }
             context.succeed();

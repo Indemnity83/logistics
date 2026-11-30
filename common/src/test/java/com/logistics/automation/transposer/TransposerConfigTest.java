@@ -40,7 +40,7 @@ class TransposerConfigTest {
      * @see <a href="https://logistics.fandom.com/wiki/Transposer#Power">wiki/Transposer.txt § Power</a>
      */
     @Test
-    @DisplayName("drain rate produces the wiki's ~2-second bucket fill/empty time")
+    @DisplayName("drain rate produces a 2.5-second bucket fill/empty time")
     void drainRateMatchesWikiBucketTiming() throws IOException {
         // Both halves of the claim are read from where the game reads them: the drain rate from
         // config, the job cost from the shipped recipe. Retuning either one now fails this test.
@@ -48,11 +48,11 @@ class TransposerConfigTest {
         long bucketCost = bucketRecipeEnergy("data/logistics/recipe/transposer/fill_water_bucket.json");
 
         long ticksToComplete = bucketCost / energyPerTick;
-        assertThat(ticksToComplete).isEqualTo(40L); // 40 ticks = 2 seconds, matching "about 2 seconds"
+        assertThat(ticksToComplete).isEqualTo(50L); // 50 ticks = 2.5 seconds
 
         // Emptying is documented as costing the same, so it must take the same time.
         long emptyCost = bucketRecipeEnergy("data/logistics/recipe/transposer/empty_water_bucket.json");
-        assertThat(emptyCost / energyPerTick).isEqualTo(40L);
+        assertThat(emptyCost / energyPerTick).isEqualTo(50L);
     }
 
     private static long bucketRecipeEnergy(String path) throws IOException {

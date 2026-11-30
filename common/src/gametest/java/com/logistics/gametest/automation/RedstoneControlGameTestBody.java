@@ -47,8 +47,8 @@ public class RedstoneControlGameTestBody {
     private static final int OUTPUT_SLOT = 1;
     // Long enough that an unpaused run would visibly progress (every machine here spends RF each tick).
     private static final int HOLD_TICKS = 40;
-    // Oak planks cost 1,000 RF in the macerator.
-    private static final long PLANKS_ENERGY = 1_000;
+    // Oak planks cost 1,200 RF in the macerator.
+    private static final long PLANKS_ENERGY = 1_200;
 
     // ==================== Setup helpers ====================
 
@@ -58,7 +58,7 @@ public class RedstoneControlGameTestBody {
         }
     }
 
-    /** A charged macerator with one oak plank queued (1,000 RF of work). */
+    /** A charged macerator with one oak plank queued (1,200 RF of work). */
     private static MaceratorBlockEntity loadedMacerator(GameTestHelper context, BlockPos pos) {
         context.setBlock(pos, LogisticsAutomation.BLOCK.MACERATOR);
         MaceratorBlockEntity macerator = (MaceratorBlockEntity) context.getBlockEntity(pos);

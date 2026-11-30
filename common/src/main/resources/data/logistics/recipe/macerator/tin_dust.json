@@ -7,7 +7,7 @@
     "id": "logistics:core/tin_dust",
     "count": 2
   },
-  "energy": 2000,
+  "energy": 2400,
   "experience": 0.7,
   "byproduct": {
     "id": "logistics:core/iron_dust",

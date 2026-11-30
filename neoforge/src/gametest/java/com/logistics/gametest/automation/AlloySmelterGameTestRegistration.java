@@ -41,7 +41,7 @@ public final class AlloySmelterGameTestRegistration {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Alloy_Smelter#Ore_processing">wiki/Alloy Smelter.txt § Ore processing</a>
     */
-    @GameTest(template = "empty", batch = "alloysmelter", timeoutTicks = 220)
+    @GameTest(template = "empty", batch = "alloysmelter", timeoutTicks = 270)
     public static void testSmeltsIronOreWithSandFlux(GameTestHelper context) {
         AlloySmelterGameTestBody.testSmeltsIronOreWithSandFlux(context);
     }
@@ -52,7 +52,7 @@ public final class AlloySmelterGameTestRegistration {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Alloy_Smelter#Alloying">wiki/Alloy Smelter.txt § Alloying</a>
     */
-    @GameTest(template = "empty", batch = "alloysmelter", timeoutTicks = 220)
+    @GameTest(template = "empty", batch = "alloysmelter", timeoutTicks = 270)
     public static void testAlloysCopperAndTinIntoBronze(GameTestHelper context) {
         AlloySmelterGameTestBody.testAlloysCopperAndTinIntoBronze(context);
     }
