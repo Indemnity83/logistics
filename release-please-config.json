@@ -9,7 +9,8 @@
       "initial-version": "0.3.0",
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true,
-      "bootstrap-sha": "085d95cf5ff6314f0ba83a3733c60a6d36091963"
+      "bootstrap-sha": "085d95cf5ff6314f0ba83a3733c60a6d36091963",
+      "release-as": "0.9.0"
     }
   },
   "changelog-sections": [

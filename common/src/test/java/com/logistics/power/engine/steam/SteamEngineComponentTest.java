@@ -26,13 +26,13 @@ import org.junit.jupiter.api.Test;
  * vanilla water, an injected fake {@link FuelSource}, and an injected {@link TurbineOutput} so tests need
  * no live level. Test profile scales heat down for readability: maxHeat 2000, boiling 800, refuel 1400,
  * target 1600, heatPerBurnTick 1, firingRate 16, passiveLoss 0.1, latentHeat 0.5, steamRate 12,
- * condensation 0.5; pressure side matches the real defaults (maxOutput 40, operating 400, target 800,
- * pressurePerRf 0.25, water 6 pressure/mB).
+ * condensation 0.5; pressure side matches the real defaults (maxOutput 80, operating 400, target 800,
+ * pressurePerRf 0.1, water 6 pressure/mB).
  */
 class SteamEngineComponentTest extends MinecraftTestEnvironment {
 
     private static final SteamEngineProfile PROFILE = new SteamEngineProfile(
-            40, 1000, 400, 800, 0.25, 6, 12, 0.5, 2000, 800, 1400, 1600, 1, 16, 0.1, 0.5);
+            80, 1000, 400, 800, 0.1, 6, 12, 0.5, 2000, 800, 1400, 1600, 1, 16, 0.1, 0.5);
 
     // Injected output "consumers": nothing accepts / everything accepts / a fixed cap accepts.
     private static final TurbineOutput NO_CONSUMER = (ctx, rf) -> 0;
@@ -139,7 +139,7 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
         seed(s, 700, 0, 0, 0, 0);
         tick(s);
         assertThat(s.lastGenerationRate()).isEqualTo(15);
-        assertThat(s.pressure()).isEqualTo(700.0 - 15 * 0.25 - 0.5, within(1e-9)); // 695.75
+        assertThat(s.pressure()).isEqualTo(700.0 - 15 * 0.1 - 0.5, within(1e-9)); // 698.0
     }
 
     @Test
@@ -147,8 +147,8 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
         SteamEngineComponent s = engine(FULL_CONSUMER, water(0), new FakeFuel(0, 0), () -> true);
         seed(s, 700, 0, 0, 0, 0);
         tick(s);
-        assertThat(s.lastGenerationRate()).isEqualTo(40);
-        assertThat(s.pressure()).isEqualTo(700.0 - 40 * 0.25 - 0.5, within(1e-9)); // 689.5
+        assertThat(s.lastGenerationRate()).isEqualTo(80);
+        assertThat(s.pressure()).isEqualTo(700.0 - 80 * 0.1 - 0.5, within(1e-9)); // 691.5
     }
 
     @Test
@@ -156,7 +156,7 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
         SteamEngineComponent s = engine((ctx, rf) -> 1_000_000, water(0), new FakeFuel(0, 0), () -> true);
         seed(s, 950, 0, 0, 0, 0);
         tick(s);
-        assertThat(s.lastGenerationRate()).isEqualTo(40);
+        assertThat(s.lastGenerationRate()).isEqualTo(80);
     }
 
     @Test
@@ -192,7 +192,7 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
         assertThat(idle.boilerHeat()).isEqualTo(1499.9, within(1e-9));
         assertThat(loaded.boilerHeat()).isEqualTo(1499.9, within(1e-9)); // same heat despite the draw
         assertThat(idle.pressure()).isEqualTo(700.0, within(1e-9)); // hot boiler: no condensation
-        assertThat(loaded.pressure()).isEqualTo(690.0, within(1e-9)); // only the turbine spent pressure
+        assertThat(loaded.pressure()).isEqualTo(692.0, within(1e-9)); // only the turbine spent pressure
     }
 
     @Test
@@ -206,10 +206,10 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
 
     @Test
     void pistonSpeedTracksAcceptedRf() {
-        SteamEngineComponent s = engine(accepts(20), water(0), new FakeFuel(0, 0), () -> true);
+        SteamEngineComponent s = engine(accepts(40), water(0), new FakeFuel(0, 0), () -> true);
         seed(s, 700, 0, 0, 0, 0);
         tick(s);
-        // 20/40 -> 0.02 + 0.5*0.06 = 0.05
+        // 40/80 -> 0.02 + 0.5*0.06 = 0.05
         assertThat(s.pistonSpeed()).isEqualTo(0.05f, within(1e-6f));
         assertThat(s.isRunning(new FakeMachineContext())).isTrue();
 
@@ -345,7 +345,7 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
     }
 
     @Test
-    void efficiencyChainIsEightRfPerBurnTick() {
+    void efficiencyChainIsTwentyRfPerBurnTick() {
         // Half 1 — heat -> pressure, measured off a real boiling tick.
         SteamEngineComponent boiler = engine(NO_CONSUMER, water(10_000), new FakeFuel(0, 0), () -> true);
         seed(boiler, 0, 1700, 0, 0, 0); // full steam quality, empty vessel, nothing drawing
@@ -366,9 +366,9 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
         double pressureSpent = pressureBefore - turbine.pressure() - PROFILE.condensationRate();
         assertThat(rfGenerated).isPositive();
 
-        // Chained end to end: one furnace burn tick of heat buys eight RF.
+        // Chained end to end: one furnace burn tick of heat buys twenty RF (32,000 per coal).
         double rfPerBurnTick = PROFILE.heatPerBurnTick() * (pressureMade / heatSpentBoiling) * (rfGenerated / pressureSpent);
-        assertThat(rfPerBurnTick).isEqualTo(8.0, within(1e-9));
+        assertThat(rfPerBurnTick).isEqualTo(20.0, within(1e-9));
     }
 
     /**
@@ -488,7 +488,7 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
         SteamEngineComponent writer = engine(FULL_CONSUMER, water(10_000), new FakeFuel(0, 0), () -> true);
         seed(writer, 700, 1700, 100, 100, 0);
         tick(writer);
-        assertThat(writer.lastGenerationRate()).isEqualTo(40);
+        assertThat(writer.lastGenerationRate()).isEqualTo(80);
 
         CompoundTag tag = new CompoundTag();
         writer.save(tag, registries);
@@ -496,9 +496,9 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
 
         SteamEngineComponent reader = engine(FULL_CONSUMER, water(10_000), new FakeFuel(0, 0), () -> true);
         reader.load(tag, registries);
-        assertThat(reader.lastGenerationRate()).isEqualTo(40);
+        assertThat(reader.lastGenerationRate()).isEqualTo(80);
         tick(reader);
-        assertThat(reader.lastGenerationRate()).isEqualTo(40); // recomputed
+        assertThat(reader.lastGenerationRate()).isEqualTo(80); // recomputed
     }
 
     // ==================== Status derivation ====================
@@ -595,11 +595,11 @@ class SteamEngineComponentTest extends MinecraftTestEnvironment {
     @Test
     void fullLoadWithHotBoilerHoldsPressureAndDelivers() {
         // A well-fed, fully-heated boiler: full-rate steam (12/t) comfortably covers the turbine draw
-        // (10/t at 40 RF), so pressure holds near the target and full output is delivered indefinitely.
+        // (8/t at 80 RF), so pressure holds near the target and full output is delivered indefinitely.
         SteamEngineComponent s = engine(FULL_CONSUMER, water(1_000_000), new FakeFuel(0, 0), () -> true);
         seed(s, 800, 1700, 1_000_000, 1_000_000, 0);
         tick(s, 400);
-        assertThat(s.lastGenerationRate()).isEqualTo(40);
+        assertThat(s.lastGenerationRate()).isEqualTo(80);
         assertThat(s.pressure()).isBetween(760.0, 800.0); // steam covers draw; hovers just below target
         assertThat(s.boilerHeat()).isGreaterThanOrEqualTo(PROFILE.targetHeat()); // stays fully hot
     }

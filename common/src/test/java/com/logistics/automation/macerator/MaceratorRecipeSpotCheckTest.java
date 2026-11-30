@@ -36,13 +36,13 @@ class MaceratorRecipeSpotCheckTest {
      * @see <a href="https://logistics.fandom.com/wiki/Macerator#Ores_.E2.86.92_Dust">wiki/Macerator.txt § Ores → Dust</a>
      */
     @Test
-    @DisplayName("iron ore grinds into 2 dust with a 10% tin dust byproduct at 2,000 RF")
+    @DisplayName("iron ore grinds into 2 dust with a 10% tin dust byproduct at 2,400 RF")
     void ironOreMatchesWikiGrindingTable() throws IOException {
         JsonObject recipe = loadRecipe();
 
         assertThat(recipe.get("type").getAsString()).isEqualTo("logistics:macerator");
         assertThat(recipe.get("ingredient").getAsString()).isEqualTo("minecraft:iron_ore");
-        assertThat(recipe.get("energy").getAsInt()).isEqualTo(2_000);
+        assertThat(recipe.get("energy").getAsInt()).isEqualTo(2_400);
 
         JsonObject result = recipe.getAsJsonObject("result");
         assertThat(result.get("id").getAsString()).isEqualTo("logistics:core/iron_dust");

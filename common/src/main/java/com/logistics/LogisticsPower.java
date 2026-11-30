@@ -109,17 +109,22 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
 
 
         // Stirling engine
-        public static final ConfigKey<Double> STIRLING_MIN_OUTPUT = stirling.defineDouble("min_output", 3.0)
+        public static final ConfigKey<Double> STIRLING_MIN_OUTPUT = stirling.defineDouble("min_output", 12.0)
                 .min(0.0)
                 .finite()
                 .maxValueOf(() -> CONFIG.STIRLING_MAX_OUTPUT)
                 .describe("Minimum RF/t output")
                 .register();
-        public static final ConfigKey<Double> STIRLING_MAX_OUTPUT = stirling.defineDouble("max_output", 10.0)
+        public static final ConfigKey<Double> STIRLING_MAX_OUTPUT = stirling.defineDouble("max_output", 40.0)
                 .min(0.0)
                 .finite()
                 .minValueOf(() -> CONFIG.STIRLING_MIN_OUTPUT)
                 .describe("Maximum RF/t output")
+                .register();
+        public static final ConfigKey<Double> STIRLING_RF_PER_BURN_TICK = stirling.defineDouble("rf_per_burn_tick", 15.0)
+                .greaterThan(0.0)
+                .finite()
+                .describe("RF per furnace burn tick of fuel at maximum output (fuel burns faster to match)")
                 .register();
         public static final ConfigKey<Long> STIRLING_BUFFER_CAPACITY = stirling.defineLong("buffer_capacity", 10_000L)
                 .min(1L)
@@ -134,7 +139,7 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .describe("Reactant tank capacity in mB")
                 .register();
         // Steam engine — a thermal-mass boiler: fuel -> boiler heat -> steam -> pressure -> RF.
-        public static final ConfigKey<Long> STEAM_MAX_OUTPUT = steam.defineLong("max_output", 40L)
+        public static final ConfigKey<Long> STEAM_MAX_OUTPUT = steam.defineLong("max_output", 80L)
                 .min(1L)
                 .describe("Maximum RF/t generated (flat at/above operating pressure)")
                 .register();
@@ -167,7 +172,7 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .finite()
                 .describe("Maximum pressure produced per tick, at full steam quality (target heat)")
                 .register();
-        public static final ConfigKey<Double> STEAM_PRESSURE_PER_RF = steam.defineDouble("pressure_per_rf", 0.25)
+        public static final ConfigKey<Double> STEAM_PRESSURE_PER_RF = steam.defineDouble("pressure_per_rf", 0.1)
                 .greaterThan(0.0)
                 .finite()
                 .describe("Pressure consumed per RF generated")
@@ -225,7 +230,7 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .register();
 
         // Magmatic engine — burns liquid lava as a fixed-duration heat source; output rises with heat soak.
-        public static final ConfigKey<Long> MAGMATIC_OUTPUT = magmatic.defineLong("base_output", 10L)
+        public static final ConfigKey<Long> MAGMATIC_OUTPUT = magmatic.defineLong("base_output", 40L)
                 .min(1L)
                 .describe("Warm (furnace-parity) RF/t; cold is 50% and fully heat-soaked is 150% of this")
                 .register();
@@ -237,17 +242,17 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .min(100L)
                 .describe("Lava tank capacity (mB)")
                 .register();
-        public static final ConfigKey<Long> MAGMATIC_BUCKET_BURN_TICKS = magmatic.defineLong("bucket_burn_ticks", 20_000L)
+        public static final ConfigKey<Long> MAGMATIC_BUCKET_BURN_TICKS = magmatic.defineLong("bucket_burn_ticks", 2_500L)
                 .min(1L)
                 .describe("Powered burn ticks a full bucket (1,000 mB) of lava lasts")
                 .register();
         // Fuel engine
-        public static final ConfigKey<Long> FUEL_MIN_OUTPUT = fuel.defineLong("min_output", 10L)
+        public static final ConfigKey<Long> FUEL_MIN_OUTPUT = fuel.defineLong("min_output", 20L)
                 .min(0L)
                 .maxValueOf(() -> CONFIG.FUEL_MAX_OUTPUT)
                 .describe("Minimum RF/t generated while a fuel batch is burning")
                 .register();
-        public static final ConfigKey<Long> FUEL_MAX_OUTPUT = fuel.defineLong("max_output", 40L)
+        public static final ConfigKey<Long> FUEL_MAX_OUTPUT = fuel.defineLong("max_output", 80L)
                 .min(1L)
                 .minValueOf(() -> CONFIG.FUEL_MIN_OUTPUT)
                 .describe("Maximum RF/t generated")
@@ -277,77 +282,77 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .register();
 
         // Battery
-        public static final ConfigKey<Long> BATTERY_BASIC_CAPACITY = batteryBasic.defineLong("capacity", 100_000L)
+        public static final ConfigKey<Long> BATTERY_BASIC_CAPACITY = batteryBasic.defineLong("capacity", 500_000L)
                 .min(1L)
                 .describe("Basic battery total RF storage")
                 .register();
-        public static final ConfigKey<Long> BATTERY_BASIC_MAX_IO = batteryBasic.defineLong("max_io", 1_000L)
+        public static final ConfigKey<Long> BATTERY_BASIC_MAX_IO = batteryBasic.defineLong("max_io", 2_000L)
                 .min(1L)
                 .minValueOf(() -> CONFIG.BATTERY_BASIC_OUTPUT_PER_SIDE)
                 .describe("Basic battery max RF/t inserted or extracted per side")
                 .register();
-        public static final ConfigKey<Long> BATTERY_BASIC_OUTPUT_PER_SIDE = batteryBasic.defineLong("output_per_side", 200L)
+        public static final ConfigKey<Long> BATTERY_BASIC_OUTPUT_PER_SIDE = batteryBasic.defineLong("output_per_side", 400L)
                 .min(0L)
                 .maxValueOf(() -> CONFIG.BATTERY_BASIC_MAX_IO)
                 .describe("Basic battery max RF/t actively pushed into each adjacent machine")
                 .register();
-        public static final ConfigKey<Long> BATTERY_CONDUCTIVE_CAPACITY = batteryConductive.defineLong("capacity", 400_000L)
+        public static final ConfigKey<Long> BATTERY_CONDUCTIVE_CAPACITY = batteryConductive.defineLong("capacity", 2_000_000L)
                 .min(1L)
                 .describe("Conductive battery total RF storage")
                 .register();
-        public static final ConfigKey<Long> BATTERY_CONDUCTIVE_MAX_IO = batteryConductive.defineLong("max_io", 2_000L)
+        public static final ConfigKey<Long> BATTERY_CONDUCTIVE_MAX_IO = batteryConductive.defineLong("max_io", 4_000L)
                 .min(1L)
                 .minValueOf(() -> CONFIG.BATTERY_CONDUCTIVE_OUTPUT_PER_SIDE)
                 .describe("Conductive battery max RF/t inserted or extracted per side")
                 .register();
-        public static final ConfigKey<Long> BATTERY_CONDUCTIVE_OUTPUT_PER_SIDE = batteryConductive.defineLong("output_per_side", 400L)
+        public static final ConfigKey<Long> BATTERY_CONDUCTIVE_OUTPUT_PER_SIDE = batteryConductive.defineLong("output_per_side", 800L)
                 .min(0L)
                 .maxValueOf(() -> CONFIG.BATTERY_CONDUCTIVE_MAX_IO)
                 .describe("Conductive battery max RF/t actively pushed into each adjacent machine")
                 .register();
-        public static final ConfigKey<Long> BATTERY_RESONANT_CAPACITY = batteryResonant.defineLong("capacity", 1_600_000L)
+        public static final ConfigKey<Long> BATTERY_RESONANT_CAPACITY = batteryResonant.defineLong("capacity", 8_000_000L)
                 .min(1L)
                 .describe("Resonant battery total RF storage")
                 .register();
-        public static final ConfigKey<Long> BATTERY_RESONANT_MAX_IO = batteryResonant.defineLong("max_io", 4_000L)
+        public static final ConfigKey<Long> BATTERY_RESONANT_MAX_IO = batteryResonant.defineLong("max_io", 8_000L)
                 .min(1L)
                 .minValueOf(() -> CONFIG.BATTERY_RESONANT_OUTPUT_PER_SIDE)
                 .describe("Resonant battery max RF/t inserted or extracted per side")
                 .register();
-        public static final ConfigKey<Long> BATTERY_RESONANT_OUTPUT_PER_SIDE = batteryResonant.defineLong("output_per_side", 800L)
+        public static final ConfigKey<Long> BATTERY_RESONANT_OUTPUT_PER_SIDE = batteryResonant.defineLong("output_per_side", 1_600L)
                 .min(0L)
                 .maxValueOf(() -> CONFIG.BATTERY_RESONANT_MAX_IO)
                 .describe("Resonant battery max RF/t actively pushed into each adjacent machine")
                 .register();
-        public static final ConfigKey<Long> BATTERY_DEEP_CAPACITY = batteryDeep.defineLong("capacity", 6_400_000L)
+        public static final ConfigKey<Long> BATTERY_DEEP_CAPACITY = batteryDeep.defineLong("capacity", 32_000_000L)
                 .min(1L)
                 .describe("Deep battery total RF storage")
                 .register();
-        public static final ConfigKey<Long> BATTERY_DEEP_MAX_IO = batteryDeep.defineLong("max_io", 8_000L)
+        public static final ConfigKey<Long> BATTERY_DEEP_MAX_IO = batteryDeep.defineLong("max_io", 16_000L)
                 .min(1L)
                 .minValueOf(() -> CONFIG.BATTERY_DEEP_OUTPUT_PER_SIDE)
                 .describe("Deep battery max RF/t inserted or extracted per side")
                 .register();
-        public static final ConfigKey<Long> BATTERY_DEEP_OUTPUT_PER_SIDE = batteryDeep.defineLong("output_per_side", 1_600L)
+        public static final ConfigKey<Long> BATTERY_DEEP_OUTPUT_PER_SIDE = batteryDeep.defineLong("output_per_side", 3_200L)
                 .min(0L)
                 .maxValueOf(() -> CONFIG.BATTERY_DEEP_MAX_IO)
                 .describe("Deep battery max RF/t actively pushed into each adjacent machine")
                 .register();
 
         // Cables
-        public static final ConfigKey<Long> CABLE_BASIC_TRANSFER = cables.defineLong("basic", 30L)
+        public static final ConfigKey<Long> CABLE_BASIC_TRANSFER = cables.defineLong("basic", 160L)
                 .min(0L)
                 .describe("Basic cable RF/t throughput")
                 .register();
-        public static final ConfigKey<Long> CABLE_CONDUCTIVE_TRANSFER = cables.defineLong("conductive", 60L)
+        public static final ConfigKey<Long> CABLE_CONDUCTIVE_TRANSFER = cables.defineLong("conductive", 320L)
                 .min(0L)
                 .describe("Conductive cable RF/t throughput")
                 .register();
-        public static final ConfigKey<Long> CABLE_RESONANT_TRANSFER = cables.defineLong("resonant", 120L)
+        public static final ConfigKey<Long> CABLE_RESONANT_TRANSFER = cables.defineLong("resonant", 640L)
                 .min(0L)
                 .describe("Resonant cable RF/t throughput")
                 .register();
-        public static final ConfigKey<Long> CABLE_DEEP_TRANSFER = cables.defineLong("deep", 240L)
+        public static final ConfigKey<Long> CABLE_DEEP_TRANSFER = cables.defineLong("deep", 1_280L)
                 .min(0L)
                 .describe("Deep cable RF/t throughput")
                 .register();
@@ -371,6 +376,33 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
             LogisticsConfigMigrator.mapSplitField("power/battery.json", "capacity", BATTERY_BASIC_CAPACITY);
             LogisticsConfigMigrator.mapSplitPair("power/battery.json", "output_per_side", "max_io",
                     BATTERY_BASIC_OUTPUT_PER_SIDE, BATTERY_BASIC_MAX_IO);
+
+            // 0.9.0 rescaled energy to Ender IO's figures; untouched configs follow the new defaults.
+            String pass = LogisticsConfigMigrator.ENERGY_RESCALE_0_9_0;
+            LogisticsConfigMigrator.mapRetunedDefault(pass, STIRLING_MAX_OUTPUT, 10.0);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, STIRLING_MIN_OUTPUT, 3.0);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, STEAM_MAX_OUTPUT, 40L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, STEAM_PRESSURE_PER_RF, 0.25);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, MAGMATIC_OUTPUT, 10L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, MAGMATIC_BUCKET_BURN_TICKS, 20_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, FUEL_MAX_OUTPUT, 40L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, FUEL_MIN_OUTPUT, 10L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_BASIC_CAPACITY, 100_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_BASIC_MAX_IO, 1_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_BASIC_OUTPUT_PER_SIDE, 200L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_CONDUCTIVE_CAPACITY, 400_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_CONDUCTIVE_MAX_IO, 2_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_CONDUCTIVE_OUTPUT_PER_SIDE, 400L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_RESONANT_CAPACITY, 1_600_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_RESONANT_MAX_IO, 4_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_RESONANT_OUTPUT_PER_SIDE, 800L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_DEEP_CAPACITY, 6_400_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_DEEP_MAX_IO, 8_000L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, BATTERY_DEEP_OUTPUT_PER_SIDE, 1_600L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, CABLE_BASIC_TRANSFER, 30L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, CABLE_CONDUCTIVE_TRANSFER, 60L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, CABLE_RESONANT_TRANSFER, 120L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, CABLE_DEEP_TRANSFER, 240L);
         }
     }
 

@@ -32,7 +32,7 @@ public class CrucibleGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Crucible#Lava_.26_water">wiki/Crucible.txt § Lava & water</a>
      */
-    @GameTest(maxTicks = 60)
+    @GameTest(maxTicks = 80)
     public void testMeltsIceIntoWater(GameTestHelper context) {
         CrucibleGameTestBody.testMeltsIceIntoWater(context);
     }

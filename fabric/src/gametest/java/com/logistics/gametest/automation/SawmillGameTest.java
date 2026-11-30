@@ -38,7 +38,7 @@ public class SawmillGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Sawmill#Usage">wiki/Sawmill.txt § Usage</a>
      */
-    @GameTest(maxTicks = 200)
+    @GameTest(maxTicks = 220)
     public void testSawsLogIntoPlanksAndByproduct(GameTestHelper context) {
         SawmillGameTestBody.testSawsLogIntoPlanksAndByproduct(context);
     }
@@ -59,12 +59,12 @@ public class SawmillGameTest {
         SawmillGameTestBody.testAcceptsSingleKelpFromAPipeProbe(context);
     }
 
-    @GameTest(maxTicks = 150)
+    @GameTest(maxTicks = 160)
     public void testPulpsKelpIntoBiomass(GameTestHelper context) {
         SawmillGameTestBody.testPulpsKelpIntoBiomass(context);
     }
 
-    @GameTest(maxTicks = 150)
+    @GameTest(maxTicks = 160)
     public void testPulpsSeedsIntoBiomass(GameTestHelper context) {
         SawmillGameTestBody.testPulpsSeedsIntoBiomass(context);
     }

@@ -22,11 +22,11 @@ public final class SequentialFabricatorGameTestRegistration {
         new GameTestCase("automation/sequential_fabricator_placement", 100, SequentialFabricatorGameTestBody::testPlacement),
         new GameTestCase(
             "automation/sequential_fabricator_builds_selected_chipset",
-            160,
+            180,
             SequentialFabricatorGameTestBody::testBuildsSelectedChipset),
         new GameTestCase(
             "automation/sequential_fabricator_cycles_through_multiple_selected_chipsets",
-            380,
+            420,
             SequentialFabricatorGameTestBody::testCyclesThroughMultipleSelectedChipsets),
         new GameTestCase(
             "automation/sequential_fabricator_builds_chipset_via_real_engine_and_hoppers",

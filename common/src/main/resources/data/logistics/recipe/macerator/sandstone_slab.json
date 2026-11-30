@@ -5,7 +5,7 @@
     "id": "minecraft:sand",
     "count": 1
   },
-  "energy": 3000,
+  "energy": 3600,
   "byproduct": {
     "id": "logistics:core/saltpeter",
     "chance": 0.2
