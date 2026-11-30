@@ -111,6 +111,49 @@ One Stirling Engine runs two 20 RF/t machines; one Steam Engine runs four.
 
 A Basic Battery runs one 20 RF/t machine for about 20 minutes.
 
+== Farms ==
+Farm actions and upkeep cost 1.2 times their old energy, the same step as machine recipes. Every tier now accepts twice the RF per tick, so a full Reach still fits under its cap with the higher upkeep.
+
+{| class="wikitable"
+! Action !! RF !! Before
+|-
+| Harvesting a crop || 120 || 100
+|-
+| Felling a log || 60 || 50
+|-
+| Breaking a leaf or other canopy block || 12 || 10
+|-
+| Tilling a block || 60 || 50
+|-
+| Planting || 60 || 50
+|}
+
+{| class="wikitable"
+! Upkeep, per Plot !! RF/t !! Before
+|-
+| [[Crop Farm]], Nether Wart Farm || 0.3 || 0.25
+|-
+| Cocoa Plantation || 0.24 || 0.2
+|-
+| Plantation || 0.45 || 0.375
+|-
+| Gourd Farm || 0.9 || 0.75
+|-
+| [[Arboretum]], Orchard || 1.8 || 1.5
+|}
+
+{| class="wikitable"
+! Farm tier !! Max input !! Before
+|-
+| Basic || 64 RF/t || 32 RF/t
+|-
+| Industrial || 128 RF/t || 64 RF/t
+|-
+| Precision || 256 RF/t || 128 RF/t
+|-
+| Infernal || 512 RF/t || 256 RF/t
+|}
+
 == Fuel chains ==
 RF spent in machines to make each fuel, against the RF its engine gives back:
 
@@ -134,7 +177,7 @@ To make biofuel pay off, melting Pulped Biomass in the Crucible costs 1,000 RF (
 
 == What does not change ==
 * Recipes and build costs: every machine, engine, cable and battery is made from the same materials.
-* Logistics pipe and module energy costs, and farm action costs. These will get their own pass.
+* Logistics pipe and module energy costs. These will get their own pass.
 * The Redstone Engine.
 
 == Existing worlds ==
