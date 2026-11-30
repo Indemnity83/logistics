@@ -14,7 +14,7 @@ A pass over every recipe, engine and machine turned up these problems at the old
 == How the numbers were chosen ==
 The new numbers follow a few rules, so each tier has a clear job:
 
-* '''One coal does a fair day's work.''' A coal in the first engine runs about 10 ore operations in a [[Macerator]], and powers about 15 smelts in a [[Kiln]] — nearly twice a furnace, which is the point of building one.
+* '''One coal does a fair day's work.''' A coal in the first engine runs about 10 operations in a [[Macerator]] or a [[Kiln]]. The Kiln's edge over a furnace is that it spends only what it smelts, where a furnace burns a whole coal even for three items, and it runs from the network instead of loaded fuel.
 * '''Every upgrade is better on every axis.''' The Steam Engine now beats the Stirling Engine on both speed and fuel.
 * '''No fuel chain loses energy, and none makes it from nothing.''' Processing a fuel should pay off, but melting a common block should never out-produce the engine it feeds.
 * '''Network tiers do real work.''' A Basic Cable carries two Steam Engines; each cable tier doubles the last.
@@ -46,7 +46,7 @@ Every machine recipe costs 1.2 times its old energy, so machines keep their plac
 |-
 | [[Macerator]] || 20 || 2,400 RF, 6 seconds || 10 RF/t, 2,000 RF, 10 seconds
 |-
-| [[Kiln]] || 20 || 1,600 RF, 4 seconds per smelt || 2,000 RF, 5 seconds
+| [[Kiln]] || 20 || 2,400 RF, 6 seconds per smelt || 2,000 RF, 5 seconds
 |-
 | [[Alloy Smelter]] || 20 || 4,800 RF, 12 seconds || 4,000 RF, 10 seconds
 |-
@@ -67,7 +67,7 @@ Every machine recipe costs 1.2 times its old energy, so machines keep their plac
 |-
 | Macerator operations || 10 || 13 || 6
 |-
-| Kiln smelts || 15 || 20 || 6 (a vanilla furnace does 8)
+| Kiln smelts || 10 || 13 || 6 (a vanilla furnace does 8)
 |-
 | Alloy Smelter operations || 5 || 7 || 3
 |}
