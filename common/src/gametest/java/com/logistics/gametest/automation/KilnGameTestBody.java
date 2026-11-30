@@ -239,8 +239,8 @@ public class KilnGameTestBody {
      * over the same time a vanilla furnace would take — about 4,000 RF for a standard 10-second
      * smelt (20 RF/tick while active)."
      *
-     * <p>NOTE: the code computes cookingTime(200) * KILN_RF_PER_COOK_TICK(10) = 2,000 RF, drained at
-     * 20 RF/t = 100 ticks (5s) — half the wiki's claimed cost and time. This test asserts the code's
+     * <p>NOTE: the code computes cookingTime(200) * KILN_RF_PER_COOK_TICK(8) = 1,600 RF, drained at
+     * 20 RF/t = 80 ticks (4s) — well under the wiki's claimed cost and time. This test asserts the code's
      * actual behavior; see WIKI_DISCREPANCIES.md § Kiln for the tracked mismatch.
      *
      * @see <a href="https://logistics.fandom.com/wiki/Kiln#Power">wiki/Kiln.txt § Power</a>
@@ -287,16 +287,16 @@ public class KilnGameTestBody {
         kiln.setItem(0, new ItemStack(Items.RAW_IRON));
 
         // Mid-smelt: the kiln must already be drawing energy, so a stalled/no-tick regression fails early.
-        context.runAfterDelay(60, () -> {
+        context.runAfterDelay(40, () -> {
             if (energy.getAmount() >= 10_000) {
                 context.fail("Kiln should be consuming energy while smelting");
             }
         });
 
-        // Raw iron (200-tick recipe) costs cookingTime(200) * KILN_RF_PER_COOK_TICK(10) = 2,000 RF,
-        // spent at KILN_ENERGY_PER_TICK(20) RF/t = 100 ticks. A tight window here also guards against
+        // Raw iron (200-tick recipe) costs cookingTime(200) * KILN_RF_PER_COOK_TICK(8) = 1,600 RF,
+        // spent at KILN_ENERGY_PER_TICK(20) RF/t = 80 ticks. A tight window here also guards against
         // a smelt-speed regression, not just an eventually-true completion.
-        context.runAfterDelay(110, () -> {
+        context.runAfterDelay(90, () -> {
             if (!kiln.getItem(0).isEmpty()) {
                 context.fail("Input should be consumed after smelting");
                 return;
@@ -307,8 +307,8 @@ public class KilnGameTestBody {
                 return;
             }
             long spent = 10_000 - energy.getAmount();
-            if (spent != 2_000) {
-                context.fail("A standard smelt should cost exactly 2,000 RF, spent: " + spent);
+            if (spent != 1_600) {
+                context.fail("A standard smelt should cost exactly 1,600 RF, spent: " + spent);
                 return;
             }
             context.succeed();
@@ -338,9 +338,9 @@ public class KilnGameTestBody {
 
         long[] energyAtFirstCompletion = new long[1];
 
-        // First item completes at ~100 ticks (see testKilnSmeltsWithEnergy); confirm one was
+        // First item completes at ~80 ticks (see testKilnSmeltsWithEnergy); confirm one was
         // consumed, one remains queued, and record energy at this point.
-        context.runAfterDelay(110, () -> {
+        context.runAfterDelay(90, () -> {
             if (kiln.getItem(0).getCount() != 1) {
                 context.fail("One raw iron should remain queued after the first smelt, got: "
                     + kiln.getItem(0).getCount());
@@ -356,14 +356,14 @@ public class KilnGameTestBody {
         // The very next tick after completion, the second item should already be drawing energy —
         // no idle gap between recipes while power and input remain available. A one-tick window
         // (rather than a several-tick grace period) means a delayed restart can't slip through.
-        context.runAfterDelay(111, () -> {
+        context.runAfterDelay(91, () -> {
             if (energy.getAmount() >= energyAtFirstCompletion[0]) {
                 context.fail("Kiln should resume smelting immediately after the first item completes");
             }
         });
 
-        // Second item completes ~100 ticks after the first (by ~210 total); confirm both are done.
-        context.runAfterDelay(220, () -> {
+        // Second item completes ~80 ticks after the first (by ~170 total); confirm both are done.
+        context.runAfterDelay(180, () -> {
             if (!kiln.getItem(0).isEmpty()) {
                 context.fail("Both raw iron should be consumed after two smelts");
                 return;

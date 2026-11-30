@@ -3,5 +3,5 @@
   "input": "minecraft:bucket",
   "result": { "id": "minecraft:lava_bucket", "count": 1 },
   "fluid": { "fluid": "minecraft:lava", "amount": -1000 },
-  "energy": 800
+  "energy": 1000
 }

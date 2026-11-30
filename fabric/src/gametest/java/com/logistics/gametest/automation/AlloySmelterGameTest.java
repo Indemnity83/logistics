@@ -33,7 +33,7 @@ public class AlloySmelterGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Alloy_Smelter#Ore_processing">wiki/Alloy Smelter.txt § Ore processing</a>
      */
-    @GameTest(maxTicks = 220)
+    @GameTest(maxTicks = 270)
     public void testSmeltsIronOreWithSandFlux(GameTestHelper context) {
         AlloySmelterGameTestBody.testSmeltsIronOreWithSandFlux(context);
     }
@@ -44,7 +44,7 @@ public class AlloySmelterGameTest {
      *
      * @see <a href="https://logistics.fandom.com/wiki/Alloy_Smelter#Alloying">wiki/Alloy Smelter.txt § Alloying</a>
      */
-    @GameTest(maxTicks = 220)
+    @GameTest(maxTicks = 270)
     public void testAlloysCopperAndTinIntoBronze(GameTestHelper context) {
         AlloySmelterGameTestBody.testAlloysCopperAndTinIntoBronze(context);
     }

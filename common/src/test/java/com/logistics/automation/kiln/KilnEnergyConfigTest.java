@@ -29,22 +29,21 @@ class KilnEnergyConfigTest {
 
     /**
      * NOTE: wiki/Kiln.txt § Power claims "about 4,000 RF for a standard 10-second smelt (20
-     * RF/tick)". The code computes cookingTime(200) * KILN_RF_PER_COOK_TICK(10) = 2,000 RF, drained
-     * at KILN_ENERGY_PER_TICK(20) RF/t = 100 ticks (5s) — half the wiki's claimed cost and time. See
-     * WIKI_DISCREPANCIES.md § Kiln for the tracked mismatch; this test asserts the code's actual
-     * behavior, not the wiki's.
+     * RF/tick)". The code computes cookingTime(200) * KILN_RF_PER_COOK_TICK(8) = 1,600 RF, drained
+     * at KILN_ENERGY_PER_TICK(20) RF/t = 80 ticks (4s). See WIKI_DISCREPANCIES.md § Kiln for the
+     * tracked mismatch; this test asserts the code's actual behavior, not the wiki's.
      */
     @Test
-    @DisplayName("drain rate and cook-tick cost config defaults produce 2,000 RF / 100 ticks for a standard smelt")
-    void standardSmeltCostsTwoThousandRfOverOneHundredTicks() {
+    @DisplayName("drain rate and cook-tick cost config defaults produce 1,600 RF / 80 ticks for a standard smelt")
+    void standardSmeltCostsSixteenHundredRfOverEightyTicks() {
         long energyPerTick = LogisticsConfigHost.get(LogisticsAutomation.CONFIG.KILN_ENERGY_PER_TICK);
         long rfPerCookTick = LogisticsConfigHost.get(LogisticsAutomation.CONFIG.KILN_RF_PER_COOK_TICK);
         assertThat(energyPerTick).isEqualTo(20L);
-        assertThat(rfPerCookTick).isEqualTo(10L);
+        assertThat(rfPerCookTick).isEqualTo(8L);
 
         long standardCookingTime = 200; // vanilla furnace recipe default (10s)
         long energyRequired = standardCookingTime * rfPerCookTick;
-        assertThat(energyRequired).isEqualTo(2_000L);
+        assertThat(energyRequired).isEqualTo(1_600L);
 
         RecipeProcessPlan.Result result = null;
         int ticks = 0;
@@ -54,7 +53,7 @@ class KilnEnergyConfigTest {
             ticks++;
         }
 
-        assertThat(ticks).isEqualTo(100);
-        assertThat(result.energySpent()).isEqualTo(2_000L);
+        assertThat(ticks).isEqualTo(80);
+        assertThat(result.energySpent()).isEqualTo(1_600L);
     }
 }
