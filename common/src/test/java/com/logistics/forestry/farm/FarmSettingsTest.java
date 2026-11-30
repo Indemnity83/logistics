@@ -32,11 +32,11 @@ class FarmSettingsTest extends MinecraftTestEnvironment {
     @DisplayName("config defaults: per-action RF, per-Plot upkeep, 64 reads a check")
     void configDefaults() {
         Map<FarmCost, Long> expected = Map.of(
-                FarmCost.HARVEST_CROP, 100L,
-                FarmCost.HARVEST_LOG, 50L,
-                FarmCost.HARVEST_LEAVES, 10L,
-                FarmCost.TILL, 50L,
-                FarmCost.PLANT, 50L);
+                FarmCost.HARVEST_CROP, 120L,
+                FarmCost.HARVEST_LOG, 60L,
+                FarmCost.HARVEST_LEAVES, 12L,
+                FarmCost.TILL, 60L,
+                FarmCost.PLANT, 60L);
         for (FarmCost cost : FarmCost.values()) {
             ConfigKey<Long> key = LogisticsForestry.CONFIG.farmCost(cost);
             assertThat(key.definition().path().fullPath()).as("%s", cost).isEqualTo(cost.configName());
@@ -83,10 +83,10 @@ class FarmSettingsTest extends MinecraftTestEnvironment {
     @DisplayName("each tier's profile defaults: rates and buffers doubling per tier")
     void tierDefaults() {
         assertThat(FarmSettings.fromConfig().tiers()).containsExactly(
-                entry(MachineTier.BASIC, new FarmTierProfile(16, 4, 20_000, 32)),
-                entry(MachineTier.INDUSTRIAL, new FarmTierProfile(32, 8, 40_000, 64)),
-                entry(MachineTier.PRECISION, new FarmTierProfile(64, 16, 80_000, 128)),
-                entry(MachineTier.INFERNAL, new FarmTierProfile(128, 32, 160_000, 256)));
+                entry(MachineTier.BASIC, new FarmTierProfile(16, 4, 20_000, 64)),
+                entry(MachineTier.INDUSTRIAL, new FarmTierProfile(32, 8, 40_000, 128)),
+                entry(MachineTier.PRECISION, new FarmTierProfile(64, 16, 80_000, 256)),
+                entry(MachineTier.INFERNAL, new FarmTierProfile(128, 32, 160_000, 512)));
         for (MachineTier tier : MachineTier.values()) {
             assertThat(FarmTierProfile.fromConfig(tier)).as("%s", tier).isEqualTo(FarmTierProfile.defaults(tier));
         }
@@ -123,9 +123,9 @@ class FarmSettingsTest extends MinecraftTestEnvironment {
                 Map.of(FarmCost.PLANT, -5L), Map.of(FarmUpkeep.CROP_FARM, -1.0), 0, 0, -3, Map.of());
 
         assertThat(settings.cost(FarmCost.PLANT)).isZero();
-        assertThat(settings.cost(FarmCost.HARVEST_CROP)).as("missing costs take their defaults").isEqualTo(100);
+        assertThat(settings.cost(FarmCost.HARVEST_CROP)).as("missing costs take their defaults").isEqualTo(120);
         assertThat(settings.upkeep(FarmUpkeep.CROP_FARM)).isZero();
-        assertThat(settings.upkeep(FarmUpkeep.ARBORETUM)).as("missing upkeep takes its default").isEqualTo(1.5);
+        assertThat(settings.upkeep(FarmUpkeep.ARBORETUM)).as("missing upkeep takes its default").isEqualTo(1.8);
         assertThat(settings.readsPerCheck()).isEqualTo(1);
         assertThat(settings.idleBackoffBaseTicks()).isEqualTo(1);
         assertThat(settings.idleBackoffMaxTicks()).isEqualTo(1);
@@ -139,7 +139,7 @@ class FarmSettingsTest extends MinecraftTestEnvironment {
         Config config = ConfigRegistry.config(key.configId());
 
         assertThat(config.trySet(key, -0.5)).isFalse();
-        assertThat(LogisticsConfigHost.get(key)).isEqualTo(1.5);
+        assertThat(LogisticsConfigHost.get(key)).isEqualTo(1.8);
     }
 
     @Test
