@@ -217,7 +217,8 @@ public class StirlingEngineBlockEntity extends EngineEntity
         if (maxOutput <= 0) {
             return furnaceBurnTicks;
         }
-        return (int) Math.max(1, Math.round(furnaceBurnTicks * rfPerBurnTick / maxOutput));
+        long scaled = Math.max(1, Math.round(furnaceBurnTicks * rfPerBurnTick / maxOutput));
+        return (int) Math.min(scaled, Integer.MAX_VALUE);
     }
 
     private boolean isCompression() {

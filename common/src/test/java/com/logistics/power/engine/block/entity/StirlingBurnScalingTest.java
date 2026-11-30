@@ -19,6 +19,11 @@ class StirlingBurnScalingTest {
     }
 
     @Test
+    void anExtremeConfigCapsTheDurationInsteadOfOverflowing() {
+        assertThat(StirlingEngineBlockEntity.scaledBurnTicks(20_000, 15.0, 0.0001)).isEqualTo(Integer.MAX_VALUE);
+    }
+
+    @Test
     void nonPositiveMaxOutputKeepsTheFurnaceDuration() {
         assertThat(StirlingEngineBlockEntity.scaledBurnTicks(1600, 15.0, 0.0)).isEqualTo(1600);
     }

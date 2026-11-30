@@ -39,10 +39,11 @@ import net.minecraft.world.level.storage.TagValueInput;
 public class CableGameTestBody {
 
     /**
-     * The engine output the consumer-before-battery test winds up to: under a Resonant Cable's throughput,
-     * so the engine's budget is the one a double-billed consumer exhausts.
+     * Basic Cable throughput: the per-tick budget the consumer-before-battery test needs. It must stay
+     * under twice {@link #CONSUMER_DRAIN_RATE}, or a consumer served once directly and once through the
+     * battery still gets its fill and the test cannot see the double billing.
      */
-    private static final long CABLE_BUDGET_FOR_TIER_TEST = 120L;
+    private static final long CABLE_BUDGET_FOR_TIER_TEST = 160L;
 
     /**
      * A consumer demand large enough that a battery outbidding it actually starves it.
@@ -755,10 +756,11 @@ public class CableGameTestBody {
      * few RF it can use this tick. Split pro rata across one flat list the consumer gets a rounding
      * error and the battery soaks up the network.
      *
-     * <p>A Resonant Cable and a wound-up engine on purpose. At a 30 RF/t budget every
+     * <p>A Basic Cable and a wound-up engine on purpose. At a 30 RF/t budget every
      * {@code floor(ideal)} lands on zero and {@code distributeRemainder} hands the budget out one RF
      * at a time, evenly -- which masks the imbalance entirely. The weights only decide the split once
-     * there is enough per tick for the flooring to mean something.
+     * there is enough per tick for the flooring to mean something, and the budget must stay small
+     * enough that double billing the consumer runs it dry.
      *
      * <p>The engine goes down last and explicitly {@code POWERED}, facing the cable: {@code setBlock}
      * fires neighbour updates, and an engine recomputes {@code POWERED} from real redstone whenever
@@ -770,7 +772,7 @@ public class CableGameTestBody {
         BlockPos batteryPos = new BlockPos(1, 2, 1);
         BlockPos enginePos = new BlockPos(0, 1, 1);
 
-        context.setBlock(cablePos, LogisticsPower.BLOCK.RESONANT_CABLE);
+        context.setBlock(cablePos, LogisticsPower.BLOCK.BASIC_CABLE);
         context.setBlock(sinkPos, LogisticsPower.BLOCK.CREATIVE_SINK);
         context.setBlock(batteryPos, LogisticsPower.BLOCK.BASIC_BATTERY);
         context.setBlock(enginePos, LogisticsPower.BLOCK.CREATIVE_ENGINE
