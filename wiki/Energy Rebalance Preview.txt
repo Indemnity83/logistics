@@ -7,7 +7,6 @@ A pass over every recipe, engine and machine turned up these problems at the old
 
 * '''Biofuel lost energy.''' Making a bucket took about 170,000 RF of machine work (Sawmill, Crucible and Refinery) and gave back 80,000 RF in a [[Fuel Engine]].
 * '''Lava was close to free energy.''' The [[Crucible]] melted Netherrack into a lava bucket for 60,000 RF, and a [[Magmatic Engine]] made 200,000–300,000 RF from it. Magma blocks were cheaper still.
-* '''The Steam Engine was the worse engine.''' The [[Stirling Engine]] got more RF per coal (16,000 against 12,800) and cost almost nothing to build. The [[Steam Engine]] was faster, but used its fuel worse.
 * '''A Basic Cable could not carry a Steam Engine.''' The engine made 40 RF/t and the cable carried 30.
 * '''The Kiln burned more coal than a vanilla furnace.''' It smelted about 6 items per coal of engine power against the furnace's 8.
 
@@ -15,7 +14,7 @@ A pass over every recipe, engine and machine turned up these problems at the old
 The new numbers follow a few rules, so each tier has a clear job:
 
 * '''One coal does a fair day's work.''' A coal in the first engine runs about 10 operations in a [[Macerator]] or a [[Kiln]]. The Kiln's edge over a furnace is that it spends only what it smelts, where a furnace burns a whole coal even for three items, and it runs from the network instead of loaded fuel.
-* '''Every upgrade is better on every axis.''' The Steam Engine now beats the Stirling Engine on both speed and fuel.
+* '''Each engine has a trade-off.''' The [[Stirling Engine]] gets the most from a coal, but overheats and shuts down if its output backs up. The [[Steam Engine]] runs twice as fast and never overheats, which matters when consumption isn't steady, and pays for that with about 80% of the Stirling's RF per coal.
 * '''No fuel chain loses energy, and none makes it from nothing.''' Processing a fuel should pay off, but melting a common block should never out-produce the engine it feeds.
 * '''Network tiers do real work.''' A Basic Cable carries two Steam Engines; each cable tier doubles the last.
 
@@ -25,7 +24,7 @@ The new numbers follow a few rules, so each tier has a clear job:
 |-
 | [[Stirling Engine]] || 40 || 24,000 per coal || 10 RF/t, 16,000 per coal
 |-
-| [[Steam Engine]] || 80 || 32,000 per coal || 40 RF/t, 12,800 per coal
+| [[Steam Engine]] || 80 || 19,200 per coal || 40 RF/t, 12,800 per coal
 |-
 | [[Magmatic Engine]] || 40, up to 60 when heat-soaked || 100,000–150,000 per lava bucket || 10–15 RF/t, 200,000–300,000 per bucket
 |-
@@ -36,7 +35,7 @@ The new numbers follow a few rules, so each tier has a clear job:
 | [[Redstone Engine]] || Unchanged || — || —
 |}
 
-The Stirling Engine now burns fuel faster to keep up with its higher output, so one coal lasts 30 seconds instead of 80.
+The Stirling Engine now burns fuel faster to keep up with its higher output, so one coal lasts 30 seconds instead of 80. It still has no cooling: if nothing takes its power, it heats up until it shuts down. The Steam Engine vents excess heat through its safety valve instead, so it never overheats.
 
 === Reaction Engine ===
 The [[Reaction Engine]] spends a reagent that cannot be farmed, so it should pay out a large, one-off burst of power. Every reaction now runs at a flat 640 RF/t, a full [[Cables|Resonant Cable]], and the reagent decides how long it runs. Its output is never buffered, so catching all of it takes a Resonant Cable or better into batteries.
@@ -80,11 +79,11 @@ Every machine recipe costs 1.2 times its old energy, so machines keep their plac
 {| class="wikitable"
 ! Per coal !! Stirling Engine !! Steam Engine !! Before (Steam Engine)
 |-
-| Macerator operations || 10 || 13 || 6
+| Macerator operations || 10 || 8 || 6
 |-
-| Kiln smelts || 10 || 13 || 6 (a vanilla furnace does 8)
+| Kiln smelts || 10 || 8 || 6 (a vanilla furnace does 8)
 |-
-| Alloy Smelter operations || 5 || 7 || 3
+| Alloy Smelter operations || 5 || 4 || 3
 |}
 
 One Stirling Engine runs two 20 RF/t machines; one Steam Engine runs four.
@@ -145,7 +144,7 @@ Your config files keep any value you changed. Values still at the old default mo
 The scale was set against other tech mods, so RF from one mod's generator is worth about the same in another's machine when they share a modpack. It lines up most closely with [https://modrinth.com/mod/enderio Ender IO]: a coal is worth 24,000 RF in its first generator as in ours, and an ore operation costs about the same. Ender IO's network carries far more, though; Logistics keeps cable tiers that matter.
 
 == Questions for feedback ==
-* Does the Stirling → Steam step feel worth building now?
+* Does the Stirling/Steam trade-off (fuel efficiency against speed and never overheating) feel right?
 * Is lava (about four coal's worth per bucket) too weak next to coal?
 * Is crude oil burned as-is too strong? It returns about 17 times its melting cost.
 * Do the cable tiers still feel meaningful at 160 / 320 / 640 / 1,280 RF/t?
