@@ -31,12 +31,27 @@ The new numbers follow a few rules, so each tier has a clear job:
 |-
 | [[Fuel Engine]] || 20–80 || Fuel 300,000 · Biofuel 160,000 · Crude oil 80,000 per bucket || 10–40 RF/t, half those amounts
 |-
-| [[Reaction Engine]] || — || Twice the old RF per reaction || —
+| [[Reaction Engine]] || 640 || Echo Shard 8,000,000 · Enchanted Golden Apple 2,560,000 · Gilded Blackstone 384,000 per reaction || 100–400 RF/t, 80,000–200,000 per reaction
 |-
 | [[Redstone Engine]] || Unchanged || — || —
 |}
 
 The Stirling Engine now burns fuel faster to keep up with its higher output, so one coal lasts 30 seconds instead of 80.
+
+=== Reaction Engine ===
+The [[Reaction Engine]] spends a reagent that cannot be farmed, so it should pay out a large, one-off burst of power. Every reaction now runs at a flat 640 RF/t, a full [[Cables|Resonant Cable]], and the reagent decides how long it runs. Its output is never buffered, so catching all of it takes a Resonant Cable or better into batteries.
+
+How long each reagent runs follows how rare it is, measured by generating worlds and counting the loot. The scale follows the square root of rarity, so the most common reagent is still worth running:
+
+{| class="wikitable"
+! Reagent !! How rare !! Runs for !! RF
+|-
+| {{Mcw|Echo Shard}} || about 1 per 3,500 chunks (Ancient Cities only) || 12,500 ticks, about 10 minutes || 8,000,000, a full Resonant Battery
+|-
+| {{Mcw|Enchanted Golden Apple}} || about 1 per 360 chunks (mostly ominous Trial Chamber vaults and dungeon chests) || 4,000 ticks, about 3 minutes || 2,560,000
+|-
+| {{Mcw|Gilded Blackstone}} || about 1 per 8 Nether chunks (built into bastions) || 600 ticks, 30 seconds || 384,000
+|}
 
 == Machines ==
 Every machine recipe costs 1.2 times its old energy, so machines keep their place relative to each other. The [[Macerator]] doubles its draw to 20 RF/t, which makes it ''faster'' than before despite the higher cost.
@@ -113,7 +128,7 @@ RF spent in machines to make each fuel, against the RF its engine gives back:
 |-
 | Lava from a magma block || 150,000 || 100,000–150,000 || 40,000 in, 200,000–300,000 out
 |-
-| Reaction: Liquid Ender + Echo Shard || about 96,000 || 200,000 || 80,000 in, 100,000 out
+| Reaction: Liquid Ender + Echo Shard || about 96,000 || 8,000,000 || 80,000 in, 100,000 out
 |}
 
 To make biofuel pay off, melting Pulped Biomass in the Crucible costs 1,000 RF (was 4,000) and refining it costs 2,400 RF (was 5,000), on top of biofuel's higher RF per bucket. Lava from Netherrack and magma blocks now costs at least what a Magmatic Engine gets back, so melting is a way to ''move'' lava, not to create power.
