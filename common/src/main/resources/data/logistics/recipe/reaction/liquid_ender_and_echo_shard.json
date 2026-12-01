@@ -2,6 +2,6 @@
   "type": "logistics:reaction",
   "reactant": { "fluid": "logistics:core/liquid_ender", "amount": 1000 },
   "reagent": "minecraft:echo_shard",
-  "energy": 200000,
-  "time": 500
+  "energy": 8000000,
+  "time": 12500
 }
