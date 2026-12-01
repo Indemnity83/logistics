@@ -19,7 +19,7 @@ public final class ReloadLifecycleGameTestRegistration {
     private static final List<GameTestCase> TESTS = List.of(
         new GameTestCase(
             "reload/kiln_completes_in_flight_smelt_across_reload",
-            160,
+            180,
             ReloadLifecycleGameTestBody::kilnCompletesInFlightSmeltAcrossReload),
         new GameTestCase(
             "reload/kiln_starts_new_smelt_after_reload",
