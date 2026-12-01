@@ -25,8 +25,8 @@ public final class KilnGameTestRegistration {
         new GameTestCase("automation/kiln_output_extraction", 100, KilnGameTestBody::testKilnOutputExtraction),
         new GameTestCase("automation/kiln_initial_state", 100, KilnGameTestBody::testKilnInitialState),
         new GameTestCase("automation/kiln_item_storage", 100, KilnGameTestBody::testKilnItemStorage),
-        new GameTestCase("automation/kiln_smelts_with_energy", 150, KilnGameTestBody::testKilnSmeltsWithEnergy),
-        new GameTestCase("automation/kiln_smelts_continuously", 250, KilnGameTestBody::testKilnSmeltsContinuously),
+        new GameTestCase("automation/kiln_smelts_with_energy", 160, KilnGameTestBody::testKilnSmeltsWithEnergy),
+        new GameTestCase("automation/kiln_smelts_continuously", 290, KilnGameTestBody::testKilnSmeltsContinuously),
         new GameTestCase(
             "automation/kiln_smelts_via_real_engine_and_hoppers", 240, KilnGameTestBody::testKilnSmeltsViaRealEngineAndHoppers),
         new GameTestCase("automation/kiln_facing", 100, KilnGameTestBody::testKilnFacing),

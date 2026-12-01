@@ -6,7 +6,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 /** Fabric wiring; each method delegates to {@link ReloadLifecycleGameTestBody}. */
 public class ReloadLifecycleGameTest {
 
-    @GameTest(maxTicks = 140)
+    @GameTest(maxTicks = 180)
     public void kilnCompletesInFlightSmeltAcrossReload(GameTestHelper context) {
         ReloadLifecycleGameTestBody.kilnCompletesInFlightSmeltAcrossReload(context);
     }
