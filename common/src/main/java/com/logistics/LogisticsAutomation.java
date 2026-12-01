@@ -143,7 +143,7 @@ public final class LogisticsAutomation extends LogisticsMod implements DomainBoo
         public static final ConfigKey<Long> KILN_ENERGY_PER_TICK =
                 kiln.defineLong("energy_per_tick", 20L).min(1L).maxValueOf(() -> CONFIG.KILN_ENERGY_CAPACITY).describe("RF/t spent processing (higher = faster)").register();
         public static final ConfigKey<Long> KILN_RF_PER_COOK_TICK =
-                kiln.defineLong("rf_per_cook_tick", 8L).min(1L).describe("RF per vanilla smelting cook-tick (recipe energy = cook time x this)").register();
+                kiln.defineLong("rf_per_cook_tick", 12L).min(1L).describe("RF per vanilla smelting cook-tick (recipe energy = cook time x this)").register();
 
         // Sawmill
         public static final ConfigKey<Long> SAWMILL_ENERGY_CAPACITY =
