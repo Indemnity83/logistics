@@ -137,7 +137,8 @@ public class OrchardGameTestBody {
                 context.fail("Expected a creative engine at " + ENGINE);
                 return null;
             }
-            // 20 -> 40 RF/t: more than the Basic farm's 32 RF/t input.
+            // 20 -> 40 -> 80 RF/t: more than the Basic farm's 64 RF/t input.
+            engine.cycleOutputLevel();
             engine.cycleOutputLevel();
         }
         return farm;

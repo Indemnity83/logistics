@@ -235,8 +235,8 @@ class GourdTendTest extends MinecraftTestEnvironment {
     }
 
     @Test
-    void theShippedUpkeepIsThreeQuartersOfAnRfPerStem() {
-        assertThat(FarmUpkeep.GOURD_FARM.defaultRfPerTick()).isEqualTo(0.75);
+    void theShippedUpkeepIsNineTenthsOfAnRfPerStem() {
+        assertThat(FarmUpkeep.GOURD_FARM.defaultRfPerTick()).isEqualTo(0.9);
         assertThat(new GourdTendLogic().upkeep()).isEqualTo(FarmUpkeep.GOURD_FARM);
     }
 }
