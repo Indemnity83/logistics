@@ -85,13 +85,13 @@ public final class KilnGameTestRegistration {
     * over the same time a vanilla furnace would take — about 4,000 RF for a standard 10-second
     * smelt (20 RF/tick while active)."
     *
-    * <p>NOTE: the code computes cookingTime(200) * KILN_RF_PER_COOK_TICK(10) = 2,000 RF, drained at
-    * 20 RF/t = 100 ticks (5s) — half the wiki's claimed cost and time. This test asserts the code's
+    * <p>NOTE: the code computes cookingTime(200) * KILN_RF_PER_COOK_TICK(12) = 2,400 RF, drained at
+    * 20 RF/t = 120 ticks (6s) — under the wiki's claimed cost and time. This test asserts the code's
     * actual behavior; see WIKI_DISCREPANCIES.md § Kiln for the tracked mismatch.
     *
     * @see <a href="https://logistics.fandom.com/wiki/Kiln#Power">wiki/Kiln.txt § Power</a>
     */
-    @GameTest(template = "empty", batch = "kiln", timeoutTicks = 130)
+    @GameTest(template = "empty", batch = "kiln", timeoutTicks = 160)
     public static void testKilnSmeltsWithEnergy(GameTestHelper context) {
         KilnGameTestBody.testKilnSmeltsWithEnergy(context);
     }
@@ -101,7 +101,7 @@ public final class KilnGameTestRegistration {
     *
     * @see <a href="https://logistics.fandom.com/wiki/Kiln#Setup">wiki/Kiln.txt § Setup</a>
     */
-    @GameTest(template = "empty", batch = "kiln", timeoutTicks = 230)
+    @GameTest(template = "empty", batch = "kiln", timeoutTicks = 290)
     public static void testKilnSmeltsContinuously(GameTestHelper context) {
         KilnGameTestBody.testKilnSmeltsContinuously(context);
     }

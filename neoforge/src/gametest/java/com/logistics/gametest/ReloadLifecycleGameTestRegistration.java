@@ -24,7 +24,7 @@ public final class ReloadLifecycleGameTestRegistration {
     *
     * <p>Run in-game: /test run logistics-gametest.reloadlifecyclegametest.kilncompletesinflightsmeltacrossreload
     */
-    @GameTest(template = "empty", batch = "reloadlifecycle", timeoutTicks = 160)
+    @GameTest(template = "empty", batch = "reloadlifecycle", timeoutTicks = 180)
     public static void kilnCompletesInFlightSmeltAcrossReload(GameTestHelper context) {
         ReloadLifecycleGameTestBody.kilnCompletesInFlightSmeltAcrossReload(context);
     }

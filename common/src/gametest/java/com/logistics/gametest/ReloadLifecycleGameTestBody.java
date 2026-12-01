@@ -18,8 +18,8 @@ public class ReloadLifecycleGameTestBody {
 
     private static final BlockPos KILN_POS = new BlockPos(1, 1, 1);
 
-    /** Raw iron costs cookingTime(200) * KILN_RF_PER_COOK_TICK(8), drained at 20 RF/t over 80 ticks. */
-    private static final long SMELT_COST = 1_600L;
+    /** Raw iron costs cookingTime(200) * KILN_RF_PER_COOK_TICK(12), drained at 20 RF/t over 120 ticks. */
+    private static final long SMELT_COST = 2_400L;
 
     private static final long FULL_CHARGE = 10_000L;
 
@@ -39,8 +39,8 @@ public class ReloadLifecycleGameTestBody {
         var energy = kiln.energyStorage(null);
         kiln.setItem(0, new ItemStack(Items.RAW_IRON));
 
-        // Reload halfway through the 80-tick smelt.
-        context.runAfterDelay(40, () -> {
+        // Reload halfway through the 120-tick smelt.
+        context.runAfterDelay(60, () -> {
             long spent = FULL_CHARGE - energy.getAmount();
             // Guard against a vacuous pass: reloading before the smelt started would prove nothing.
             if (spent <= 0 || spent >= SMELT_COST) {
@@ -56,9 +56,9 @@ public class ReloadLifecycleGameTestBody {
             }
         });
 
-        // The smelt would have finished at tick 80 undisturbed; a restart at tick 40 would push it
-        // to 120 and still be running here.
-        context.runAfterDelay(100, () -> {
+        // The smelt would have finished at tick 120 undisturbed; a restart at tick 60 would push it
+        // to 180 and still be running here.
+        context.runAfterDelay(150, () -> {
             if (!kiln.getItem(0).isEmpty()) {
                 context.fail("Input should be consumed once the smelt completes; the reload restarted it");
                 return;

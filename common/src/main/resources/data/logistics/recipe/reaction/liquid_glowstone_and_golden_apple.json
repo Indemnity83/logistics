@@ -7,6 +7,6 @@
   "reagent": {
     "item": "minecraft:enchanted_golden_apple"
   },
-  "energy": 400000,
-  "time": 500
+  "energy": 2560000,
+  "time": 4000
 }

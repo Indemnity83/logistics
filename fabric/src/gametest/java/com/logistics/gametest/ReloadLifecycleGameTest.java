@@ -6,7 +6,7 @@ import net.minecraft.gametest.framework.GameTestHelper;
 /** Fabric wiring; each method delegates to {@link ReloadLifecycleGameTestBody}. */
 public class ReloadLifecycleGameTest {
 
-    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 140)
+    @GameTest(template = "fabric-gametest-api-v1:empty", timeoutTicks = 180)
     public void kilnCompletesInFlightSmeltAcrossReload(GameTestHelper context) {
         ReloadLifecycleGameTestBody.kilnCompletesInFlightSmeltAcrossReload(context);
     }

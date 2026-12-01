@@ -7,6 +7,6 @@
   "reagent": {
     "item": "minecraft:echo_shard"
   },
-  "energy": 200000,
-  "time": 500
+  "energy": 8000000,
+  "time": 12500
 }

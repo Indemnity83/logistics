@@ -146,7 +146,7 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .min(100L)
                 .describe("Water tank capacity (mB)")
                 .register();
-        public static final ConfigKey<Long> STEAM_FIRING_RATE = steam.defineLong("firing_rate", 16L)
+        public static final ConfigKey<Long> STEAM_FIRING_RATE = steam.defineLong("firing_rate", 27L)
                 .min(1L)
                 .max((long) Integer.MAX_VALUE)
                 .describe("Furnace burn ticks consumed per game tick while a committed reserve is firing")
@@ -206,7 +206,7 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
                 .finite()
                 .describe("Boiler heat at which steam reaches full quality (nominal operating temperature)")
                 .register();
-        public static final ConfigKey<Double> STEAM_HEAT_PER_BURN_TICK = steam.defineDouble("heat_per_burn_tick", 1.0)
+        public static final ConfigKey<Double> STEAM_HEAT_PER_BURN_TICK = steam.defineDouble("heat_per_burn_tick", 0.6)
                 .min(0.0)
                 .finite()
                 .describe("Boiler heat added per furnace burn tick consumed")
@@ -382,6 +382,8 @@ public final class LogisticsPower extends LogisticsMod implements DomainBootstra
             LogisticsConfigMigrator.mapRetunedDefault(pass, STIRLING_MIN_OUTPUT, 3.0);
             LogisticsConfigMigrator.mapRetunedDefault(pass, STEAM_MAX_OUTPUT, 40L);
             LogisticsConfigMigrator.mapRetunedDefault(pass, STEAM_PRESSURE_PER_RF, 0.25);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, STEAM_HEAT_PER_BURN_TICK, 1.0);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, STEAM_FIRING_RATE, 16L);
             LogisticsConfigMigrator.mapRetunedDefault(pass, MAGMATIC_OUTPUT, 10L);
             LogisticsConfigMigrator.mapRetunedDefault(pass, MAGMATIC_BUCKET_BURN_TICKS, 20_000L);
             LogisticsConfigMigrator.mapRetunedDefault(pass, FUEL_MAX_OUTPUT, 40L);
