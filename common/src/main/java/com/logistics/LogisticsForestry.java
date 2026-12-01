@@ -3,6 +3,7 @@ package com.logistics;
 import com.indemnity83.configory.Config;
 import com.indemnity83.configory.ConfigEntries;
 import com.indemnity83.configory.ConfigKey;
+import com.logistics.core.LogisticsConfigMigrator;
 import com.logistics.core.bootstrap.DomainBootstrap;
 import com.logistics.core.lib.platform.CreativeTabRegistrar;
 import com.logistics.core.lib.platform.LogisticsCreativeTab;
@@ -191,7 +192,27 @@ public final class LogisticsForestry extends LogisticsMod implements DomainBoots
                         .describe("Longest pause between idle passes; the pause doubles per idle pass up to this")
                         .register();
 
-        static void register() {}
+        static void register() {
+            // 0.9.0 rescaled energy: farm actions and upkeep follow machine recipes (x1.2), and each tier
+            // takes twice the input so the higher upkeep fits. Untouched configs follow the new defaults.
+            String pass = LogisticsConfigMigrator.ENERGY_RESCALE_0_9_0;
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmCost(FarmCost.HARVEST_CROP), 100L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmCost(FarmCost.HARVEST_LOG), 50L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmCost(FarmCost.HARVEST_LEAVES), 10L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmCost(FarmCost.TILL), 50L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmCost(FarmCost.PLANT), 50L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.CROP_FARM), 0.25);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.ARBORETUM), 1.5);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.NETHER_WART_FARM), 0.25);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.ORCHARD), 1.5);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.PLANTATION), 0.375);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.GOURD_FARM), 0.75);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, farmUpkeep(FarmUpkeep.COCOA_PLANTATION), 0.2);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, FARM_TIER_BASIC.maxEnergyInput(), 32L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, FARM_TIER_INDUSTRIAL.maxEnergyInput(), 64L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, FARM_TIER_PRECISION.maxEnergyInput(), 128L);
+            LogisticsConfigMigrator.mapRetunedDefault(pass, FARM_TIER_INFERNAL.maxEnergyInput(), 256L);
+        }
     }
 
     public static final class TAG {
