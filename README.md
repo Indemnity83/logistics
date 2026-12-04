@@ -115,7 +115,7 @@ Pull request **titles** use Conventional Commit format — release notes are gen
 type(scope): short description
 ```
 
-Player-facing types appear in the changelog: `feat` (Added), `fix` (Fixed), `balance`/`change`/`perf` (Changed), `remove` (Removed). Internal types are hidden: `refactor`, `test`, `build`, `ci`, `chore`, `docs`. The full type/scope tables live in [`CLAUDE.md`](CLAUDE.md).
+Player-facing types appear in the changelog: `feat` (Added), `fix` (Fixed), `balance`/`change`/`perf` (Changed), `remove` (Removed). Internal types are hidden: `refactor`, `test`, `build`, `chore`, `docs`. The full type/scope tables live in [`CLAUDE.md`](CLAUDE.md).
 
 
 ## Crash reporting & privacy
