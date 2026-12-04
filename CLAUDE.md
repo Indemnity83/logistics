@@ -304,7 +304,8 @@ words after the colon.
 
 - **Changelog types:** `feat`, `balance`, `change`, `perf`, `deprecate`, `remove`, `fix`,
   `revert`, `security`. Most common: `feat`, `balance`, `change`, `fix`, `remove`.
-- **Hidden types** (non-player-facing work): `refactor`, `test`, `build`, `ci`, `chore`, `docs`.
+- **Hidden types** (non-player-facing work): `refactor`, `test`, `build`, `chore`, `docs`.
+  There is no `ci` type: CI work is `chore(ci)`.
 - **Product scopes:** `macerator`, `kiln`, `quarry`, `sawmill`, `pump`, `transport`, `routing`,
   `fluids`, `pipes`, `energy`, `storage`, `crafting`, `farming`, `worldgen`, `ui`.
 - **Framework scopes:** `core`, `automation`, `api`, `common`. **Platform:** `fabric`,
