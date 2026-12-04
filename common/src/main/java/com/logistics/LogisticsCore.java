@@ -221,6 +221,12 @@ public final class LogisticsCore extends LogisticsMod implements DomainBootstrap
                         .describe("Override the Sentry DSN (blank = built-in default)")
                         .register();
 
+        public static final ConfigKey<String> CRASH_REPORTING_PROMPTED_VERSION =
+                reporting.defineString("prompted_version", "")
+                        .describe("Mod version the client crash-reporting prompt was last answered for")
+                        .hidden()
+                        .register();
+
         static void register() {
             reporting.registerSanitizeHook(CrashReporting::reconcile);
             LogisticsConfigMigrator.mapLegacy("crashReporting", "enabled", CRASH_REPORTING_ENABLED);
