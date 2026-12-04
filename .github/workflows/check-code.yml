@@ -314,6 +314,9 @@ jobs:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-read-only: true
 
+      - uses: ./.github/actions/restore-minecraft-assets
+        if: needs.changes.outputs.code_changed == 'true'
+
       - name: Run ${{ matrix.loader }} game tests
         if: needs.changes.outputs.code_changed == 'true'
         run: ./gradlew ${{ matrix.task }} --console=plain
@@ -367,6 +370,9 @@ jobs:
         with:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-read-only: true
+
+      - uses: ./.github/actions/restore-minecraft-assets
+        if: needs.changes.outputs.client_changed == 'true'
 
       - name: Install a virtual display
         if: needs.changes.outputs.client_changed == 'true'
