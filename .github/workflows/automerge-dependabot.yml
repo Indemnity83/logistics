@@ -7,8 +7,9 @@ on:
 
 permissions:
   # actions: read is what lets the job read the triggering run's per-job step
-  # conclusions, which is how it tells a real check from a skipped one.
-  actions: read
+  # conclusions, which is how it tells a real check from a skipped one; write
+  # lets it dispatch Warm Gradle Cache after merging a Gradle bump.
+  actions: write
   checks: read
   contents: write
   pull-requests: write
@@ -95,3 +96,12 @@ jobs:
           # force-push landing in that window would merge an unverified head.
           gh pr merge "$PR_NUMBER" --repo "$REPO" --squash \
             --match-head-commit "$HEAD_SHA"
+
+          # This merge pushes with github.token, which starts no push run, so Warm Gradle
+          # Cache's build-file trigger never sees it. A dispatch is exempt from that rule.
+          HEAD_REF=$(jq -r '.head.ref' <<< "$PR_JSON")
+          BASE_REF=$(jq -r '.base.ref' <<< "$PR_JSON")
+          if [[ "$HEAD_REF" == dependabot/gradle/* ]]; then
+            gh workflow run warm-gradle-cache.yml --repo "$REPO" --ref "$BASE_REF"
+            echo "Dispatched Warm Gradle Cache on $BASE_REF"
+          fi
