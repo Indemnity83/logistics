@@ -1,0 +1,80 @@
+name: Warm Minecraft Assets
+
+# Game assets are content-addressed and largely shared between Minecraft versions, so they live in
+# one cache instead of inside every branch's Gradle home (Warm Gradle Cache excludes them). Only the
+# default branch's cache scope is readable from every branch, so this always runs there; each Warm
+# Gradle Cache run dispatches it, which picks up a branch moving to a new Minecraft version. Assets
+# come from Mojang's servers, never Maven Central.
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  ASSETS: ~/.gradle/caches/fabric-loom/assets
+
+jobs:
+  warm:
+    name: warm (every mc/* branch's Minecraft version)
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          token: ${{ github.token }}
+
+      - name: Read each branch's Minecraft version
+        id: versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          versions=""
+          for branch in $(gh api --paginate "repos/$REPO/branches" --jq '.[].name | select(startswith("mc/"))'); do
+            version=$(gh api -H 'Accept: application/vnd.github.raw' "repos/$REPO/contents/gradle.properties?ref=$branch" \
+              | sed -n 's/^minecraft_version=//p')
+            if [[ -z "$version" ]]; then
+              echo "::error::$branch has no minecraft_version in gradle.properties"
+              exit 1
+            fi
+            echo "$branch: $version"
+            versions="$versions $version"
+          done
+
+          echo "versions=$versions" >> "$GITHUB_OUTPUT"
+          # shellcheck disable=SC2086 # one argument per version
+          echo "key=$(python3 tools/minecraft_assets.py key $versions)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the current entry
+        id: restore
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.ASSETS }}
+          key: ${{ steps.versions.outputs.key }}
+          restore-keys: minecraft-assets-
+
+      - name: Download what is missing
+        if: steps.restore.outputs.cache-hit != 'true'
+        env:
+          VERSIONS: ${{ steps.versions.outputs.versions }}
+        shell: bash
+        run: |
+          # shellcheck disable=SC2086 # one argument per version
+          python3 tools/minecraft_assets.py download ~/.gradle/caches/fabric-loom/assets $VERSIONS
+
+      - name: Save
+        if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ env.ASSETS }}
+          key: ${{ steps.versions.outputs.key }}
