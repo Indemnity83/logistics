@@ -29,7 +29,7 @@ public final class CrashReportNotifier {
     private static final String HIDE_COMMAND = "/logistics config reporting show_notification false";
 
     /** Latest crash-reporting & privacy page, opened by the [More Info] link. */
-    private static final String DETAILS_URL =
+    public static final String DETAILS_URL =
             "https://github.com/Indemnity83/logistics/blob/mc/26.2/CRASH_REPORTING.md";
 
     private CrashReportNotifier() {}
