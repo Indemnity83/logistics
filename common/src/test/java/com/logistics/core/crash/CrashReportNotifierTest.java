@@ -1,5 +1,6 @@
 package com.logistics.core.crash;
 
+import com.logistics.test.MinecraftTestEnvironment;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import org.junit.jupiter.api.DisplayName;
@@ -7,8 +8,9 @@ import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+// HoverEvent's static init reaches ItemStack and the registries on 1.21.1, so it needs a bootstrap.
 @DisplayName("CrashReportNotifier")
-class CrashReportNotifierTest {
+class CrashReportNotifierTest extends MinecraftTestEnvironment {
 
     @Test
     @DisplayName("shows the status line only to operators who haven't silenced it")
