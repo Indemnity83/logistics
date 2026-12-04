@@ -31,7 +31,6 @@ Hidden (developer-facing) types:
 | `refactor` | code restructuring with no player-visible change |
 | `test` | test coverage |
 | `build` | Gradle, publishing, or build system changes |
-| `ci` | GitHub Actions or automation changes |
 | `chore` | maintenance work |
 | `docs` | documentation-only changes |
 
@@ -69,6 +68,8 @@ Everything else:
 - A `docs` change takes the scope of what it documents: a design brief or plan its product scope
   (`docs(farming)`), agent guidance and dev tooling `build`, branch and release process `release`.
   There is no `docs` scope.
+- There is no `ci` type: CI work is `chore(ci)`, or `chore(release)` for the release pipeline, so a
+  title never reads `ci(ci)`.
 - `logistics` is too broad (it is the mod name; smart-pipe behavior is `routing`), and
   `fluid-pipes` was folded into `fluids`.
 

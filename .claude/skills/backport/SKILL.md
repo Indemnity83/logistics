@@ -148,7 +148,7 @@ sibling worktrees. Two ways to trash a sibling's run — both observed:
    include **`refactor`s that touch shared code** — porting them keeps the branches structurally
    aligned, which is what makes *future* cherry-picks across that code apply cleanly (a refactor
    left on one branch makes every later port through those files conflict). Pure infra
-   (`chore`/`docs`/`ci`/`build`) usually stays on its origin branch unless it changes shared
+   (`chore`/`docs`/`build`) usually stays on its origin branch unless it changes shared
    structure. Confirm the set with the user.
 3. Track per `(branch, commit)` with the task tools — it's many steps.
 
