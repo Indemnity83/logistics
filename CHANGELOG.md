@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.9.0](https://github.com/Indemnity83/logistics/compare/mc26.3-v0.8.13...mc26.3-v0.9.0) (2026-12-04)
+
+
+### Added
+
+* **core:** ask players about crash reporting on first launch ([#1721](https://github.com/Indemnity83/logistics/issues/1721)) ([eb08b0a](https://github.com/Indemnity83/logistics/commit/eb08b0af6c4d26e5aff070e91fcd1f7b2510f99c))
+* **farming:** add the Cocoa Plantation for jungle-log cocoa ([#1628](https://github.com/Indemnity83/logistics/issues/1628)) ([f4a3224](https://github.com/Indemnity83/logistics/commit/f4a322408cd2a3151d298ac008fd66389c86e43f))
+* **farming:** add the Gourd Farm for pumpkins and melons ([#1627](https://github.com/Indemnity83/logistics/issues/1627)) ([dfe923c](https://github.com/Indemnity83/logistics/commit/dfe923cc962eee66298ad2484794c24b97639ee8))
+* **farming:** add the Nether Wart Farm for soul sand fields ([#1626](https://github.com/Indemnity83/logistics/issues/1626)) ([e5d090f](https://github.com/Indemnity83/logistics/commit/e5d090fc4eb98a20d00b36304f9fe41300c91068))
+* **farming:** add the Orchard for apples from living trees ([#1630](https://github.com/Indemnity83/logistics/issues/1630)) ([76f3d82](https://github.com/Indemnity83/logistics/commit/76f3d820ac72f3b76350cdfae2ea2aa5a225b975))
+* **farming:** add the Plantation for cane, bamboo and cactus ([#1629](https://github.com/Indemnity83/logistics/issues/1629)) ([f313c07](https://github.com/Indemnity83/logistics/commit/f313c07281dacef78d821c35c365c51ddc5db37b))
+
+
+### Changed
+
+* **energy:** give the Steam Engine more power per coal ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9c9e8cf](https://github.com/Indemnity83/logistics/commit/9c9e8cffd4c5460ab99c5bf7b75399183046b044))
+* **energy:** make biofuel return more energy than it costs ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9c9e8cf](https://github.com/Indemnity83/logistics/commit/9c9e8cffd4c5460ab99c5bf7b75399183046b044))
+* **energy:** raise cable throughput and battery capacity ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9c9e8cf](https://github.com/Indemnity83/logistics/commit/9c9e8cffd4c5460ab99c5bf7b75399183046b044))
+* **energy:** rescale engines, machines and cables to Ender IO ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9c9e8cf](https://github.com/Indemnity83/logistics/commit/9c9e8cffd4c5460ab99c5bf7b75399183046b044))
+* **energy:** stop Crucible lava out-producing the Magmatic Engine ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9c9e8cf](https://github.com/Indemnity83/logistics/commit/9c9e8cffd4c5460ab99c5bf7b75399183046b044))
+* **farming:** farms accept twice the energy per tick ([#1696](https://github.com/Indemnity83/logistics/issues/1696)) ([b4abf7d](https://github.com/Indemnity83/logistics/commit/b4abf7ddfcde6f2b5b3d6bcc5454b8d67fa5c323))
+* **farming:** farms cost a fifth more energy to run ([#1696](https://github.com/Indemnity83/logistics/issues/1696)) ([b4abf7d](https://github.com/Indemnity83/logistics/commit/b4abf7ddfcde6f2b5b3d6bcc5454b8d67fa5c323))
+* **kiln:** smelt more items per coal than a vanilla furnace ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9c9e8cf](https://github.com/Indemnity83/logistics/commit/9c9e8cffd4c5460ab99c5bf7b75399183046b044))
+
+
+### Removed
+
+* **core:** drop the unused Silicon Mix and Silicon Wafer ([#1651](https://github.com/Indemnity83/logistics/issues/1651)) ([d953d35](https://github.com/Indemnity83/logistics/commit/d953d3594c7a5924799ca719086e183ac87b8d84))
+
+
+### Fixed
+
+* **energy:** show engine heat stages by the same name everywhere ([#1652](https://github.com/Indemnity83/logistics/issues/1652)) ([8d269c0](https://github.com/Indemnity83/logistics/commit/8d269c02ef98bfea138803e5acaf9db91055e846))
+* **pump:** show the Fluid Pump duct's texture ([#1646](https://github.com/Indemnity83/logistics/issues/1646)) ([035dcb6](https://github.com/Indemnity83/logistics/commit/035dcb6f26690222c38010cbc99c38da267b190e))
+
 ## [0.8.13](https://github.com/Indemnity83/logistics/compare/mc26.3-v0.8.12...mc26.3-v0.8.13) (2026-11-18)
 
 
