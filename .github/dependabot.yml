@@ -1,11 +1,38 @@
 version: 2
+# One branch per weekday. Bumps that open together start every CI job at once, and a branch's
+# Gradle bumps all fetch the same new artifacts, so five branches at once trip Maven Central's
+# rate limit. A day apart, each branch's bumps merge and re-warm its cache before the next opens.
 updates:
+  # --- mc/26.3 ---
+  - package-ecosystem: "gradle"
+    directory: "/"
+    target-branch: "mc/26.3"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+    commit-message:
+      prefix: "chore(build)"
+      prefix-development: "chore(build)"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "mc/26.3"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+    commit-message:
+      prefix: "chore(ci)"
+
   # --- mc/26.2 ---
   - package-ecosystem: "gradle"
     directory: "/"
     target-branch: "mc/26.2"
     schedule:
       interval: "weekly"
+      day: "tuesday"
+      time: "06:00"
     commit-message:
       prefix: "chore(build)"
       prefix-development: "chore(build)"
@@ -15,6 +42,8 @@ updates:
     target-branch: "mc/26.2"
     schedule:
       interval: "weekly"
+      day: "tuesday"
+      time: "06:00"
     commit-message:
       prefix: "chore(ci)"
 
@@ -24,6 +53,8 @@ updates:
     target-branch: "mc/26.1"
     schedule:
       interval: "weekly"
+      day: "wednesday"
+      time: "06:00"
     commit-message:
       prefix: "chore(build)"
       prefix-development: "chore(build)"
@@ -33,6 +64,8 @@ updates:
     target-branch: "mc/26.1"
     schedule:
       interval: "weekly"
+      day: "wednesday"
+      time: "06:00"
     commit-message:
       prefix: "chore(ci)"
 
@@ -42,6 +75,8 @@ updates:
     target-branch: "mc/1.21.11"
     schedule:
       interval: "weekly"
+      day: "thursday"
+      time: "06:00"
     commit-message:
       prefix: "chore(build)"
       prefix-development: "chore(build)"
@@ -51,6 +86,8 @@ updates:
     target-branch: "mc/1.21.11"
     schedule:
       interval: "weekly"
+      day: "thursday"
+      time: "06:00"
     commit-message:
       prefix: "chore(ci)"
 
@@ -60,6 +97,8 @@ updates:
     target-branch: "mc/1.21.1"
     schedule:
       interval: "weekly"
+      day: "friday"
+      time: "06:00"
     commit-message:
       prefix: "chore(build)"
       prefix-development: "chore(build)"
@@ -69,6 +108,7 @@ updates:
     target-branch: "mc/1.21.1"
     schedule:
       interval: "weekly"
+      day: "friday"
+      time: "06:00"
     commit-message:
       prefix: "chore(ci)"
-      

@@ -2,18 +2,28 @@ name: Warm Gradle Cache
 
 # The only workflow that writes the Gradle cache: one Gradle home per mc/* branch, which every
 # Check Code job restores read-only. GitHub deletes a cache nobody has read for 7 days; without
-# one, a PR downloads every dependency at once and Maven Central answers with HTTP 429. The
-# schedule re-warms every branch well inside 7 days. After a dependency bump, run it by hand to
-# refresh a branch sooner; until then PRs download only what changed.
+# one, a PR downloads every dependency at once and Maven Central answers with HTTP 429. A push
+# that changes the build re-warms that branch at once, so PRs never download a merged bump; the
+# schedule is the backstop that keeps every entry inside 7 days. Dependabot merges push with
+# github.token, which starts no push run, so Automerge Dependabot dispatches this instead.
 
 on:
   schedule:
     # Every third day of the month: never more than 3 days apart.
     - cron: '23 7 */3 * *'
+  push:
+    branches: ['mc/**']
+    paths:
+      - '**/*.gradle'
+      - '**/gradle.properties'
+      - 'gradle/**'
+      - 'buildSrc/**'
   workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  # The scheduled run dispatches this workflow on the default branch too; its own group keeps
+  # that dispatch from cancelling it.
+  group: ${{ github.workflow }}-${{ github.event_name == 'schedule' && 'schedule' || github.ref }}
   cancel-in-progress: true
 
 permissions:
