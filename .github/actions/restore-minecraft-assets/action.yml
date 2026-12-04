@@ -1,0 +1,24 @@
+name: Restore Minecraft assets
+description: >-
+  Restore the game assets every mc/* branch shares, written by warm-minecraft-assets.yml, and point
+  both loaders at the one copy. Run it after setup-gradle, which skips its own restore when the
+  Gradle User Home already exists.
+
+runs:
+  using: composite
+  steps:
+    # No exact key: the newest entry wins, and a version it lacks is fetched by the build itself.
+    - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ~/.gradle/caches/fabric-loom/assets
+        key: minecraft-assets-
+        restore-keys: minecraft-assets-
+
+    # Loom and NeoForge's runtime use the same indexes/ + objects/ layout, so one directory
+    # serves both instead of holding every object twice.
+    - name: Share the assets with NeoForge
+      shell: bash
+      run: |
+        mkdir -p ~/.gradle/caches/fabric-loom/assets ~/.gradle/caches/neoformruntime
+        rm -rf ~/.gradle/caches/neoformruntime/assets
+        ln -s ~/.gradle/caches/fabric-loom/assets ~/.gradle/caches/neoformruntime/assets
