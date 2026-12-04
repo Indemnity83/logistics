@@ -17,8 +17,9 @@ seriously.
 
 ## The short version
 
-- ✅ **Off by default.** Nothing is sent unless an operator turns it on.
-- ✅ **Opt-in, and easy to opt out.** One command on, one command off.
+- ✅ **Off by default.** Nothing is sent unless you turn it on.
+- ✅ **Opt-in, and easy to opt out.** One choice on the first-launch prompt, or one command on and
+  one command off.
 - ✅ **Logistics only.** It reports errors from this mod's own code — not from Minecraft, your server,
   or other mods.
 - ✅ **Sanitized.** Player names, server addresses, chat, and world data are never intentionally
@@ -52,7 +53,13 @@ purely a debugging aid, not analytics, and it is intentionally narrow.
 Crash reporting is **disabled by default** and must be turned on explicitly. The toggle lives in your
 config (`config/logistics/reporting.json`) and is controlled with operator-level `/logistics config` commands.
 
-**Single-player:** you are the operator, so you decide for your own game.
+**First launch:** the game client asks once, over the title screen, with **Send Crash Reports** and
+**No Thanks** buttons. Your answer is saved to this install's config and takes effect immediately.
+Pre-release (alpha and RC) builds ask again once per version, and also link to the issue tracker.
+Pressing Escape skips the question until the next launch.
+
+**Single-player:** the first-launch prompt is how you decide for your own game. With commands enabled
+you are also the operator and can use the commands below.
 
 **Multiplayer:** only a server operator can enable it, and when enabled it reports **server-side**
 Logistics errors. Each install has its own setting, so a server operator opting in does **not** opt

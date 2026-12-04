@@ -1,5 +1,5 @@
 {
-  "client": ["client.FogRendererMixin"],
+  "client": ["client.FogRendererMixin", "client.MinecraftMixin"],
   "compatibilityLevel": "JAVA_21",
   "injectors": {
     "defaultRequire": 1

@@ -81,6 +81,8 @@ import net.neoforged.neoforge.client.event.RegisterSpecialModelRendererEvent;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
+import net.neoforged.neoforge.client.event.ScreenEvent;
+import com.logistics.core.crash.CrashReportingPromptScreen;
 import net.neoforged.neoforge.common.NeoForge;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector4f;
@@ -102,6 +104,7 @@ public final class NeoForgeClientSetup {
         modBus.addListener(NeoForgeClientSetup::registerFluidExtensions);
         NeoForge.EVENT_BUS.addListener(NeoForgeClientSetup::onClientDisconnect);
         NeoForge.EVENT_BUS.addListener(NeoForgeClientSetup::onClientTick);
+        NeoForge.EVENT_BUS.addListener(NeoForgeClientSetup::onScreenOpening);
 
         // What gets evicted lives in the shared hooks; only the events below are NeoForge's. This
         // whole block was missing, so every eviction path for both caches was dead on this loader.
@@ -113,6 +116,10 @@ public final class NeoForgeClientSetup {
 
     private static void onClientTick(ClientTickEvent.Post event) {
         AutomationClientHooks.onClientTick(Minecraft.getInstance().level);
+    }
+
+    private static void onScreenOpening(ScreenEvent.Opening event) {
+        event.setNewScreen(CrashReportingPromptScreen.interpose(event.getNewScreen()));
     }
 
     private static void onClientDisconnect(ClientPlayerNetworkEvent.LoggingOut event) {
