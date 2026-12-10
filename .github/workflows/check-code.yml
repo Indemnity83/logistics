@@ -240,6 +240,10 @@ jobs:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-read-only: true
 
+      # NeoForge's unit tests download assets, like its GameTest server.
+      - uses: ./.github/actions/restore-minecraft-assets
+        if: needs.changes.outputs.code_changed == 'true' && matrix.module == 'neoforge'
+
       - name: Run ${{ matrix.module }} tests with coverage
         if: needs.changes.outputs.code_changed == 'true'
         run: ./gradlew :${{ matrix.module }}:jacocoTestReport --console=plain
@@ -314,7 +318,7 @@ jobs:
           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
           cache-read-only: true
 
-      # Only NeoForge's GameTest server downloads assets; Fabric's needs none.
+      # NeoForge's GameTest server downloads assets; Fabric's needs none.
       - uses: ./.github/actions/restore-minecraft-assets
         if: needs.changes.outputs.code_changed == 'true' && matrix.loader == 'neoforge'
 
