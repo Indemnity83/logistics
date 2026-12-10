@@ -126,3 +126,13 @@ jobs:
           REPO: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: gh workflow run warm-minecraft-assets.yml --repo "$REPO" --ref "$DEFAULT_BRANCH"
+
+      # setup-gradle deletes the excluded asset directories before saving, the shared copy first,
+      # which leaves this link dangling. Its glob skips a dangling link, so the entry would carry
+      # it and every job that never restores the assets would fail in NeoForge's downloadAssets.
+      - name: Unlink the shared assets before the cache save
+        if: always()
+        run: |
+          if [ -L ~/.gradle/caches/neoformruntime/assets ]; then
+            rm ~/.gradle/caches/neoformruntime/assets
+          fi
