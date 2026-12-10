@@ -749,14 +749,17 @@ public class FluidPipeBlockEntity extends BaseBlockEntity
         }
         FluidPipeBlock block = (FluidPipeBlock) getBlockState().getBlock();
         boolean changed = false;
+        boolean neighbourChunkMissing = false;
         for (Direction direction : Direction.values()) {
             FluidConnection now = block.computeConnection(level, pos, direction, disabledMask);
             if (now != connections[direction.get3DDataValue()]) {
                 connections[direction.get3DDataValue()] = now;
                 changed = true;
             }
+            neighbourChunkMissing |= !level.hasChunkAt(pos.relative(direction));
         }
-        connectionCacheDirty = false;
+        // A chunk load sends no neighbour update, so a side facing an unloaded chunk is re-checked until it loads.
+        connectionCacheDirty = neighbourChunkMissing;
         if (changed) {
             ensureValidFeature(); // keep the merger output / extractor pull face valid as neighbours change
             markDirtyAndSync();
