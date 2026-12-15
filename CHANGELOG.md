@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.9.0](https://github.com/Indemnity83/logistics/compare/mc1.21.1-v0.8.13...mc1.21.1-v0.9.0) (2026-12-10)
+
+
+### Added
+
+* **core:** ask players about crash reporting on first launch ([#1721](https://github.com/Indemnity83/logistics/issues/1721)) ([4f87e54](https://github.com/Indemnity83/logistics/commit/4f87e54c9ff3aa6da6edad329c240b6c0540abbf))
+* **farming:** add the Cocoa Plantation for jungle-log cocoa ([#1628](https://github.com/Indemnity83/logistics/issues/1628)) ([49a3b1d](https://github.com/Indemnity83/logistics/commit/49a3b1d18ba447663945d16d66baf1ef0d8cb261))
+* **farming:** add the Gourd Farm for pumpkins and melons ([#1627](https://github.com/Indemnity83/logistics/issues/1627)) ([bb09eb6](https://github.com/Indemnity83/logistics/commit/bb09eb603ad981ca9d21b752f9f8e0646e2a7c98))
+* **farming:** add the Nether Wart Farm for soul sand fields ([#1626](https://github.com/Indemnity83/logistics/issues/1626)) ([05297ca](https://github.com/Indemnity83/logistics/commit/05297cafe36d6ba8a9d7b28860895c2e88759247))
+* **farming:** add the Orchard for apples from living trees ([#1630](https://github.com/Indemnity83/logistics/issues/1630)) ([7eb408e](https://github.com/Indemnity83/logistics/commit/7eb408e384faec3256e7db95b87080d6a7a7b361))
+* **farming:** add the Plantation for cane, bamboo and cactus ([#1629](https://github.com/Indemnity83/logistics/issues/1629)) ([685217a](https://github.com/Indemnity83/logistics/commit/685217a46dd8076ee2ea74b5d80acb05b7ca262a))
+
+
+### Changed
+
+* **energy:** make biofuel return more energy than it costs ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9fba45c](https://github.com/Indemnity83/logistics/commit/9fba45c004e8a49d0367d61cb64b9f649e2c441f))
+* **energy:** make the steam engine more fuel-efficient than the stirling ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9fba45c](https://github.com/Indemnity83/logistics/commit/9fba45c004e8a49d0367d61cb64b9f649e2c441f))
+* **energy:** raise cable throughput and battery capacity ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9fba45c](https://github.com/Indemnity83/logistics/commit/9fba45c004e8a49d0367d61cb64b9f649e2c441f))
+* **energy:** rescale power to match Ender IO ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9fba45c](https://github.com/Indemnity83/logistics/commit/9fba45c004e8a49d0367d61cb64b9f649e2c441f))
+* **energy:** stop crucible lava from out-producing the magmatic engine ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9fba45c](https://github.com/Indemnity83/logistics/commit/9fba45c004e8a49d0367d61cb64b9f649e2c441f))
+* **farming:** farms accept twice the energy per tick ([#1696](https://github.com/Indemnity83/logistics/issues/1696)) ([df39a88](https://github.com/Indemnity83/logistics/commit/df39a88a1ba99097ba0499a5ff08836c4626dafa))
+* **farming:** farms cost a fifth more energy to run ([#1696](https://github.com/Indemnity83/logistics/issues/1696)) ([df39a88](https://github.com/Indemnity83/logistics/commit/df39a88a1ba99097ba0499a5ff08836c4626dafa))
+* **kiln:** smelt more items per coal than a vanilla furnace ([#1693](https://github.com/Indemnity83/logistics/issues/1693)) ([9fba45c](https://github.com/Indemnity83/logistics/commit/9fba45c004e8a49d0367d61cb64b9f649e2c441f))
+
+
+### Removed
+
+* **core:** drop the unused Silicon Mix and Silicon Wafer ([#1651](https://github.com/Indemnity83/logistics/issues/1651)) ([9f56b37](https://github.com/Indemnity83/logistics/commit/9f56b374ea5bcaec347899f97fddce296d51fc6e))
+
+
+### Fixed
+
+* **energy:** show engine heat stages by the same name everywhere ([#1652](https://github.com/Indemnity83/logistics/issues/1652)) ([1911163](https://github.com/Indemnity83/logistics/commit/1911163459bf894ecd412c4c7c91708e263f8e3b))
+* **energy:** show the Redstone Engine core's texture ([#1647](https://github.com/Indemnity83/logistics/issues/1647)) ([97b2434](https://github.com/Indemnity83/logistics/commit/97b2434e4df8026e6961fdd46d2ac407f033a4fe))
+* **fluids:** stop fluid pipes disconnecting at chunk borders ([#1745](https://github.com/Indemnity83/logistics/issues/1745)) ([ec88528](https://github.com/Indemnity83/logistics/commit/ec88528d6a890e32947b902e6c9d7f94fa357b3e))
+* **neoforge:** render cables instead of missing-model blocks ([#1645](https://github.com/Indemnity83/logistics/issues/1645)) ([2ede1ed](https://github.com/Indemnity83/logistics/commit/2ede1ed192fc57a10844fc9cf1a35b0b2abceb59))
+* **pump:** show the Fluid Pump duct's texture ([#1646](https://github.com/Indemnity83/logistics/issues/1646)) ([e3bb0da](https://github.com/Indemnity83/logistics/commit/e3bb0da3ab246540b2e1e5f8dd4a23108350b5f3))
+* **pump:** stop the Fluid Pump model's missing-texture warning ([#1660](https://github.com/Indemnity83/logistics/issues/1660)) ([dd77311](https://github.com/Indemnity83/logistics/commit/dd7731136786bb8142fc98fd903b6a1a99df6c12))
+
 ## [0.8.13](https://github.com/Indemnity83/logistics/compare/mc1.21.1-v0.8.12...mc1.21.1-v0.8.13) (2026-11-18)
 
 
